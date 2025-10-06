@@ -1,0 +1,90 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}{{form_level.form_level}} - {{subject.subjectName}} - Catalog - High School| SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+
+       <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="index.html" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive">></p>
+        </div>
+        <div class="breadcrumb-group">
+            <a href="{% url 'Catalog_High_School:catalog-high-school' %}" class = "breadcrumb-inactive">Catalog - High school</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <a href="{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}" class = "breadcrumb-inactive">{{subject.subjectName}}</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">{{form_level.form_level}}</p>
+        </div>
+    </section>
+
+    <!--Hero section-->
+   <section class="grade-hero-section">
+        <div class="hero-grup">
+            <h1 class="grade-title">{{form_level.form_level}}</h1>
+        </div>
+        <div class="hero-grup">
+            <p class="grade-short-description">{{form_level.formDescription}}</p>
+        </div>
+    
+        <a href="#" class="tertiary-button"><span class ="txtlable">Star learning</span><i class="fa-solid fa-arrow-right"></i></a>
+    </section>
+
+    <section class="grade-content">
+        <div class="inner-grade-content">
+            <div class="grade-content-group">
+                <h3 class="syllabus">Syllabus</h3>
+            </div>
+            <div class="grade-group-content">
+
+                {% for module in subjectmodule %}
+
+                <div class="module-card">
+                    <div class="module-number">
+                        <div class="module-num-grp">
+                            <span class="mod-num">Module</span>
+                        </div>
+                        <div class="module-num-grp">
+                            <span class="mod-num-2">{{module.order}}</span>
+                        </div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-title-container">
+                            <h5 class="module-title"><a href="{% url 'Catalog_Primary_School:module-single-post' subject_slug=module.gradeLevel.PrimarySchoolSubject.slug grade_slug=module.gradeLevel.slug module_slug=module.slug %}?module={{ module.moduleName }}" >{{module.moduleName}}</a></h5>
+                        </div>
+                        <div class="module-subtopics-container">
+
+                            {%for topic in module.moduletopic_set.all %} 
+                            <a class="module-subtopics" href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug grade_slug=grade_level.slug module_slug=module.slug topic_slug=topic.slug %}">{{topic.topicName}}</a>
+                            {%endfor%} 
+                        </div>
+                    </div>
+                   
+                </div>
+                {%endfor%}
+
+            </div>
+        </div>
+    </section>
+
+
+ 
+
+{%endblock%}
+
+    
+   

@@ -1,0 +1,95 @@
+<div class="quiz-modal-content">
+    <!--TopNav bar section-->
+    <div class ="topNav">
+        <div class = "column">
+        </div>
+        <div class = "column">
+            <h6 class ="title">lesson {{lesson.order}} quiz: {{quiz.quiz_name}}</h6>
+        </div>
+        <div class = "column">
+            <div class = "close-button">
+                <span class="close">&times;</span>
+            </div>
+        </div>
+    </div>
+
+    <!--Quiz content section-->
+    <div id="question-{{ question.question_number }}" class="quiz-content" style="{% if not forloop.first %}display: none;{% endif %}">
+        
+        <form form action="" method="post" id="quizForm-{{ question.question_number }}" class="quiz-form" data-question-id="{{ question.question_number }}">
+            {% csrf_token %}
+            <!--quiz question and answers-->
+            <div class = "questions-and-answers">
+                <!--Quiz Question-->
+                <div class = "questions-column">
+                    <h5 class = "title">Question {{ question.question_number  }}</h5>
+                    <p class = "question">{{ question.question_text }}</p>
+                    {% if question.question_image%}
+                    <img src="{{question.question_image.url}}"  class = "quiz-post-image" alt="Quiz Image">
+                    {% endif %}
+                </div>
+                <!--Quiz multiple choice answers-->
+                <div class = "answers-column" >
+                    <div class = "answer-options" >
+                        <div class="form-check" onclick="selectOption(this)">
+                            <input class="form-check-input" type="radio" name="option" id="option_one" value="{{question.option_1}}">
+                            A. {{question.option_1}}
+                          </label>
+                        </div>
+                        <div class="form-check" onclick="selectOption(this)">
+                          <input class="form-check-input" type="radio" name="option" id="option_two" value="{{question.option_2}}">
+                            B. {{question.option_2}}
+                          </label>
+                        </div>
+                        <div class="form-check" onclick="selectOption(this)">
+                          <input class="form-check-input" type="radio" name="option" id="option_three" value="{{question.option_3}}">
+                            C. {{question.option_3}}
+                          </label>
+                        </div>
+                        <div class="form-check lower-radio" onclick="selectOption(this)">
+                          <input class="form-check-input" type="radio" name="option" id="option_four" value="{{question.option_4}}">
+                            D. {{question.option_4}}
+                          </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Section for displaying correct answer with explanation-->
+            <div class = "correct-answer ">
+                <input type="hidden" name="answerLabel" id="answerLabel" value="{{question.correct_answer}}">
+                <input type="hidden" name="explanationLabel" id="explanationLabel" value="{{question.explanation}}">
+                <div>{% include 'Catalog_Primary_School/messages.html' %}</div>
+            </div>
+
+            <!--section with submit and finish quiz buttons-->
+            <div class = "submit-column">
+                <input class="submit-button" type="submit" value="Submit answer" id="check" onclick="displayRadioValue(event);"/>
+                <button id="nextQuestion" style="display: none;">Next Question</button>
+            </div>
+
+        </form>    
+    </div>
+
+    <!--bottomNav bar section-->
+    <div class ="bottomNav">
+        <div class = "column">
+            <div class="progress-bar">
+                <div class="progress" style="width: 50%;"></div>
+            </div>
+            <p class ="question">Question {{question.question_number}} of {{quiz.questions.all|length}}</p>
+        </div>
+        <div class = "column">
+            <div class = "column-inner">
+                <span class="material-symbols-outlined">
+                    timer
+                    </span>
+                <div class = "quiz-timeline">
+                    <p class = "title">Time remaining</p>
+                    <p class = "time">00:00:00</p>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+</div>

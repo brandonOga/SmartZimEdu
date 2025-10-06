@@ -1,0 +1,102 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}{{subject.subject_name}} - Catalog - Primary School| SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+    <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}" class = "breadcrumb-inactive">Catalog - Primary school</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">{{subject.subject_name}}</p>
+        </div>
+    </section>
+
+    <!--Hero section-->
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">{{subject.subject_name}}</h1>
+            <p>{{subject.short_description}}</p>              
+        </div>
+        <div class="hero-image-section">
+            <img class="hero-image" src="{{subject.featured_image.url}}">
+        </div>
+    </section>
+
+
+    <!--Courses section-->
+    <section class="courses-section">
+
+        <div class="inner-group-1">
+            <h2>All {{subject.subject_name}} courses</h2>
+        </div>
+
+        <div class="courses-cards-container">
+            {% for course_detail in course_details %}
+            <!--grade card-->
+            <div class="course-card">
+                <div class="sub-card-grp">
+                    <img class="card-featured-image" src="{{course_detail.course.featured_image.url}}">
+                </div>
+                <div class="sub-card-grp">
+                    <label class="card-title">
+                        <h6 class = "card-title">{{course_detail.course.course_name}}</h6>
+                    </label>
+                </div>
+                <div class="sub-card-grp"> 
+                    <span class="short-description">{{course_detail.course.course_description}}</span>
+                </div>
+                <div class = "avg-course-ratings"> 
+                    {% for i in "12345"|make_list %}
+                        {% if i|add:0 <= course_detail.avg_rating.rating__avg %}
+                            <i class="fas fa-star"></i>  <!-- filled star icon -->
+                        {% else %}
+                            <i class="far fa-star"></i>  <!-- empty star icon -->
+                        {% endif %}
+                    {% endfor %}
+                    &nbsp&nbsp({{ course_detail.reviews_count }} reviews)
+                </div>
+                {%if user.is_authenticated%}
+                    {% if course_detail.is_enrolled %}
+                        <div class="course-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: {{ course_detail.progress }}%;" aria-valuenow="{{ course_detail.progress }}" aria-valuemin="0" aria-valuemax="100">{{ course_detail.progress }}% Complete</div>
+                            </div>
+                            {{ course_detail.progress|floatformat:"0" }}%
+                        </div>
+                    {% else %}
+                        <p>You are not enrolled in this course.</p>
+                    {% endif %}
+                {%endif%}
+                <div class="sub-card-grp">
+                    <a href = "{% url 'Catalog_Primary_School:course-single-post' subject_slug=course_detail.course.primary_school_subject.slug course_slug=course_detail.course.slug %}" class="secondary-button"><span class ="txtlable">Explore course</span><i class="fa-solid fa-arrow-right"></i></a>
+                   
+                </div>  
+            </div>
+            {%endfor%}
+        </div>
+                
+    </section>
+
+
+
+ 
+
+{%endblock%}
+
+    
+   

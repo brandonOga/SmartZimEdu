@@ -1,0 +1,338 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="{% static "Images/smartzimedu-favicon-color.png" %}">
+    <link rel="stylesheet" href="https://use.typekit.net/yib2ytf.css">
+    <script src = "{% static 'js/main.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" type="text/css" />
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://kit.fontawesome.com/e18bdc7826.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <title>{% block title %}SmartZimEdu {% endblock %}</title>
+    
+</head>
+<body>
+     <!--Header section-->
+    {% if user.is_authenticated %}
+    <section class="header-2">
+        <div class="container">
+            <div class="leftsyd">
+                <div class="logo">
+                    <a href="{% url 'index' %}"><img src="{% static "Images/logo.svg" %}" alt="Logo" width="198"></a>
+                </div>
+                <button class="drpdown">
+                    <p>Catalog</p><i class="fa-solid fa-caret-down"></i>
+                </button>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="search">
+            </div>
+            <div class="right-column">
+                <div class = "user-profile-details">
+                    <div class="user-profile-name">
+                        <p class = "username">{{user.first_name}}</p>
+                        <i class="fa-solid fa-caret-down" id="caret-icon"></i>
+                    </div>
+                    {% if user.user_profile_image %}
+                        <img src="{{ user.user_profile_image.url }}" class="user-profile-image">  
+                    {% else %}
+                        <img src="{% static "Images/user.svg" %}" class="user-profile-image">
+                    {% endif %}
+                </div>
+                <div class="dropdown-content-2" style="display: none;">
+                    <div class = "content">
+                        <div class = "user-profile-container">
+                            {% if user.user_profile_image %}
+                                <img src="{{ user.user_profile_image.url }}" class="dropdown-user-profile-image">  
+                            {% else %}
+                                <img src="{% static "Images/user.svg" %}" class="user-profile-image">
+                            {% endif %}
+                            <p class = "username">{{user.first_name}} {{user.last_name}}  </p>
+                        </div>
+                        <div class = "links">
+                            <a class = "dropdown-item" href="{% url 'StudentDashboard:student-dashboard'%}"><span class="material-symbols-outlined">
+                                school
+                                </span> My dashboard</a>
+                            <a class = "dropdown-item" href="{% url 'StudentDashboard:student-dashboard'%}?tab=Subjects"><span class="material-symbols-outlined">
+                                local_library
+                                </span>My courses</a>
+                            <a class = "dropdown-item" href="{% url 'StudentDashboard:student-dashboard'%}?tab=Profile"><span class="material-symbols-outlined">
+                                manage_accounts
+                                </span>My profile</a>
+                            <a class = "dropdown-item" href="{% url 'student-logout' %}"><span class="material-symbols-outlined">
+                                logout
+                                </span>Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mega-menu-content" style="display: none;">
+            <div class ="mega-menu">
+                <div class="primary-row">
+                    <div class = "mega-cta">
+                        <div class = "mega-group">
+                            <h6 class = "text">Popular primary school subjects</h6>
+                            <p class = "text">Explore our free subjects that interest you</p>
+                        </div>
+                        <div class = "mega-group">
+                            <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}" class = "tertiary-button"><span class ="txtlable">Explore all subjects</span><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class = "mega-popular">
+                        {% for subject in popular_subjects %}
+                        <a href = "{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}" class = "popular-subject">
+                            <h6 class = "title">{{subject.subjectName}}</h6>
+                            <p class = "description">{{subject.shortDescription}}</p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="secondary-row">
+                    <div class = "mega-cta">
+                        <div class = "mega-group">
+                            <h6 class = "text">Popular secondary school subjects</h6>
+                            <p class = "text">Explore our free subjects that interest you</p>
+                        </div>
+                        <div class = "mega-group">
+                            <a href="{% url 'Catalog_High_School:catalog-high-school' %}" class = "tertiary-button"><span class ="txtlable">Explore all subjects</span><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class = "mega-popular">
+                        {% for subject in popular_high_subjects  %}
+                        <a href = "{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}" class = "popular-subject">
+                            <h6 class = "title">{{subject.subjectName}}</h6>
+                            <p class = "description">{{subject.shortDescription}}</p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </section>
+    {% else %}
+    <section class="header-2">
+        <div class="container">
+            <div class="leftsyd">
+                <div class="logo">
+                    <a href="{% url 'index' %}"><img src="{% static "Images/logo.svg" %}" alt="Logo" width="198"></a>
+                </div>
+                <button class="drpdown">
+                    <p>Catalog</p><i class="fa-solid fa-caret-down"></i>
+                </button>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="search">
+            </div>
+            <div class="cta">
+                <a href="{% url 'donate' %}"  class="secondary-button"><span class ="txtlable">Donate</span><i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{% url 'student-login' %}" class = "primary-button"><span class ="txtlable">Login</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="mega-menu-content" style="display: none;">
+            <div class ="mega-menu">
+                <div class="primary-row">
+                    <div class = "mega-cta">
+                        <div class = "mega-group">
+                            <h6 class = "text">Popular primary school subjects</h6>
+                            <p class = "text">Explore our free subjects that interest you</p>
+                        </div>
+                        <div class = "mega-group">
+                            <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}" class = "tertiary-button"><span class ="txtlable">Explore all subjects</span><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class = "mega-popular">
+                        {% for subject in popular_subjects %}
+                        <a href = "{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}" class = "popular-subject">
+                            <h6 class = "title">{{subject.subjectName}}</h6>
+                            <p class = "description">{{subject.shortDescription}}</p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="secondary-row">
+                    <div class = "mega-cta">
+                        <div class = "mega-group">
+                            <h6 class = "text">Popular secondary school subjects</h6>
+                            <p class = "text">Explore our free subjects that interest you</p>
+                        </div>
+                        <div class = "mega-group">
+                            <a href="{% url 'Catalog_High_School:catalog-high-school' %}" class = "tertiary-button"><span class ="txtlable">Explore all subjects</span><i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class = "mega-popular">
+                        {% for subject in popular_high_subjects  %}
+                        <a href = "{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}" class = "popular-subject">
+                            <h6 class = "title">{{subject.subjectName}}</h6>
+                            <p class = "description">{{subject.shortDescription}}</p>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </section>
+    {% endif %}
+
+    <section class = "body-content">
+
+        {% block content %}{% endblock content %}
+
+    </section>
+         
+   <!--WEBSITE FOOTER-->
+
+   <section class="footer-main-container">
+        <!--Footer-->
+        <div class="footer">
+
+            <!--Company column-->
+            <div class="footer-column">
+                <div class="footer-group">
+                    <h6 class="footer-title">Company</h6>
+                </div>
+                <div class = "footer-group">
+                    <div class="footer-quick-link">
+                        <a href="{% url 'index' %}" id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">Home</p></a>
+                    </div>
+                    <div class="footer-quick-link">
+                        <a href="{% url 'about' %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">About</p></a>
+                    </div>
+                    <div class="footer-quick-link">
+                        <a href="{% url 'donate' %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">Donate</p></a>
+                    </div>
+                    <div class="footer-quick-link">
+                        <a href="{% url 'terms-of-use' %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">Terms of use</p></a>
+                    </div>
+                    <div class="footer-quick-link">
+                        <a href="{% url 'privacy-policy' %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">Privacy policy</p></a>
+                    </div>
+                </div>
+                
+            </div>
+            
+             <!--Primary school subjects column-->
+             <div class="footer-column">
+                <div class="footer-group">
+                        <h6 class="footer-title">Primary school subjects</h6>
+                </div>
+                <div class = "footer-group">
+                    {% for subject in popular_subjects %}
+                    <div class="footer-quick-link">
+                        <a href="{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">{{subject.subject_name}}</p></a>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="footer-quick-link">
+                        <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">All subjects</p></a>
+                    </div>
+                </div>
+            
+            </div>
+            <!--High school subjects column-->
+            <div class="footer-column">
+                <div class="footer-group">
+                        <h6 class="footer-title">High school subjects</h6>
+                </div>
+                <div class = "footer-group">
+                    {% for subject in popular_high_subjects %}
+                    <div class="footer-quick-link">
+                        <a href="{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">{{subject.subjectName}}</p></a>
+                    </div>
+                    
+                    {% endfor %}
+                    
+                    <div class="footer-quick-link">
+                        <a href="{% url 'Catalog_High_School:catalog-high-school' %}"id = "link"><i class="fa-solid fa-angle-right"></i><p class="quick-link-text">All subjects</p></a>
+                    </div>
+                </div>
+            
+            </div>
+
+            <!--Footer image-->
+            <div class="footer-column">
+                
+                <img class="footer-image" src="{% static "Images/footer image.svg" %}">
+            
+            </div>
+            
+        </div>
+
+            <!--Foot-note-->
+        <div class="foot-note">
+
+                <div class="footer-icons-horizontal-lines">
+                    <div class="horizontal-line">
+                        <hr>
+                    </div>
+
+                    <div class="footer-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fa-brands fa-square-facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fa-brands fa-square-x-twitter"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="horizontal-line">
+                        <hr>
+                    </div>
+                    
+                </div>
+                <div class="footer-text">
+                    <span class="footer-text">© 2024 SmartZimEdu | Designed by Brandon Oga Mupemhi</span>
+                </div>
+
+        </div>
+    </section>
+
+   <!-- Include jQuery -->
+   
+
+   <script>
+        $(document).ready(function(){
+            $(".drpdown").click(function(){
+                var menu = $(".mega-menu-content");
+                if (menu.css("max-height") == "0px") {
+                    menu.css("max-height", "100vh"); 
+                    $(".drpdown").addClass("active"); 
+                } else {
+                    menu.css("max-height", "0px");
+                    $(".drpdown").removeClass("active"); 
+                }
+            });
+        
+            $(document).ready(function(){
+                $(".drpdown").click(function(){
+                    $(".mega-menu-content").slideToggle("slow");
+                });
+            });
+        });
+
+        $(document).ready(function(){
+            $(".user-profile-name").click(function(){
+                $(this).toggleClass("active");
+                $("#caret-icon").toggleClass("rotated");
+                $(".dropdown-content-2").slideToggle("fast");
+            });
+            
+        });
+   </script>
+
+</body>
+</html>

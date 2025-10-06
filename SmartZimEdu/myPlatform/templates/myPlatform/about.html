@@ -1,0 +1,287 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}About | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+
+    <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">About</p>
+        </div>
+    </section>
+
+    <!--Hero section-->
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">About SmartZimEdu</h1>
+            <p>At SmartZimEdu, we're dedicated to transforming education in Zimbabwe. Explore our journey, meet the team, and discover our commitment to empowering students through accessible learning materials.</p>              
+        </div>
+        <div class="hero-image-section">
+            <img class="hero-image" src="{% static "Images/teamwork high five-cuate.svg" %}">
+        </div>
+    </section>
+
+
+    <!--Mission section-->
+    <section class="mission-section">
+        <div class="mission-image-container">
+            <img class="mission-image" src="{% static "Images/Business mission-bro.svg" %}">
+        </div>
+        <div class="inner-column-content">
+            <h2 class="hero-title">Mission</h2>
+            <p>SmartZimEdu's mission is to empower Zimbabwean students through accessible, high-quality learning materials. As a non-profit organization, we bridge educational gaps, foster lifelong learning, and inspire academic excellence. Through innovation and collaboration, we envision a future where every student unlocks their full potential for a brighter tomorrow.</p>              
+        </div>
+    </section>
+
+     <!--Vision section-->
+     <section class="vision-section">
+        <div class="inner-column-2-content">
+            <h2 class="hero-title">Vision</h2>
+            <p>SmartZimEdu envisions a future where every Zimbabwean student has equitable access to quality education. We strive to inspire a nation through knowledge, fostering lifelong learning and empowerment</p>              
+        </div>
+        <div class="section-image-container">
+            <img class="vision-image" src="{% static "Images/Vision statement-rafiki.svg" %}">
+        </div>
+    </section>
+
+    <!--Team section-->
+
+    <section class="team-section">
+        <div class="inner-section-title">
+            <h2>Team</h2>
+        </div>
+        <div class="team-cards-section">
+
+            {% for member in teammembers%}
+
+                 <!--Card 1-->
+                <div class="btn btn-info btn-lg open-modal" data-modal-id="memberModal{{member.fullName}}">
+                    <div class="team-card"  style="background-image: url({{member.profileImage.url}}); background-size: cover; background-position: center center; background-repeat: no-repeat;">
+                        <div class="team-card-innner">
+                            <div class="team-member-content">
+                                <p class="team-member-name">{{member.fullName}}</p>
+                                <p class="team-member-position">{{member.memberPosition}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal -->
+                <div class="modal" id="memberModal{{member.fullName}}">
+                    <div class = "pop-up">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close-modal" data-modal-id="memberModal{{member.fullName}}">&times;</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class = "member-image">
+                                    <img src="{{member.profileImage.url}}" alt="{{member.fullName}}" class = "single-post-img">
+                                </div>
+                                <div class = "member-details">
+                                    <h5 class="modal-title">{{member.fullName}}</h5>
+                                    <p>{{member.biography}}</p>
+                                    <div class = "social-icons-container">
+                                        {% if member.facebookHandle %}
+                                        <a href="{{member.facebookHandle}}" class="contact-social-icon">
+                                            <i class="fa-brands fa-square-facebook"></i>
+                                        </a>
+                                        {%endif%}
+                                        
+                                        {% if member.linkedInHandle %}
+                                        <a href="{{member.linkedInHandle}}" class="contact-social-icon">
+                                            <i class="fa-brands fa-linkedin"></i>
+                                        </a>
+                                        {%endif%}
+                                        
+                                        {% if member.twitterHandle %}
+                                        <a href="{{member.twitterHandle}}" class="contact-social-icon">
+                                            <i class="fa-brands fa-square-x-twitter"></i>
+                                        </a>
+                                        {%endif%}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>                    
+                
+
+            {% endfor%}
+
+        </div>
+
+    </section>
+
+
+    <!--contact section-->
+
+    <section class="contact-section">
+            <div class="inner-section-title">
+                <h2>Lets get in touch</h2>
+            </div>
+            <div class="contact-inner-section">
+                <div class="contact-details">
+                   <div class="contact-details-inner">
+                        <h5>Contact us</h5>
+                        <div class="contact-group">
+                            <div class="contact-card">
+                                <div class="contact-card-group">
+                                    <span class="material-symbols-outlined">
+                                        perm_phone_msg
+                                    </span>
+                                    <a href="#" class="contact-text">+2637734567890</a>
+                                </div>
+                                <div class="contact-card-group">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div> 
+                            </div>
+                            <div class="contact-card">
+                                <div class="contact-card-group">
+                                    <span class="material-symbols-outlined">
+                                        forward_to_inbox
+                                        </span>
+                                    <a href="#" class="contact-text">contact@smartzimedu.com</a>
+                                </div>
+                                <div class="contact-card-group">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </div> 
+                            </div>
+                        </div>
+                   </div>
+                   <div class="contact-details-inner">
+                        <h5>Drop us a message</h5>
+                        <form class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Nmae</label>
+                                <input type="text" id="full-name" name="Full-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="Email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="Message" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <div class="inner-grp">
+                                    <button class="submit-button" type="submit" onclick="submitButtonClicked()">Submit<i class="fa-solid fa-arrow-right"></i></button>
+                                    
+                                </div>
+                            </div>
+                            
+                        </form>
+                   </div>
+                   <div class="contact-details-inner">
+                        <h5>Find us on social media</h5>
+                        <div class="social-icons-container">
+                            <a href="#" class="contact-social-icon">
+                                <i class="fa-brands fa-square-facebook"></i>
+                            </a>
+                            <a href="#" class="contact-social-icon">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="contact-social-icon">
+                                <i class="fa-brands fa-square-x-twitter"></i>
+                            </a>
+                
+                        </div>
+                   </div>
+
+                </div>
+                <div class="section-image-container">
+                    <img class="contact-image" src="{% static "Images/Call center-cuate 1.svg" %}">
+                </div>
+            </div>
+    </section>
+
+
+    
+        <script>
+            document.addEventListener('DOMContentLoaded', (event) => {
+                // Get all the open-modal buttons
+                var btns = document.querySelectorAll(".open-modal");
+            
+                // Loop through the buttons and add event listeners
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].addEventListener("click", function() {
+                        var modal = document.getElementById(this.dataset.modalId);
+                        modal.style.display = "block";
+                    });
+                }
+            
+                // Get all the close-modal buttons
+                var spans = document.querySelectorAll(".close-modal");
+            
+                // Loop through the close buttons and add event listeners
+                for (var i = 0; i < spans.length; i++) {
+                    spans[i].addEventListener("click", function() {
+                        var modal = document.getElementById(this.dataset.modalId);
+                        modal.style.display = "none";
+                    });
+                }
+            
+                // When the user clicks anywhere outside of the modal, close it
+                window.onclick = function(event) {
+                    if (event.target.classList.contains('modal')) {
+                        event.target.style.display = "none";
+                    }
+                }
+            });
+
+            //Hide main-page scrollbar when modal is open
+        // Get all the modals on the page
+            var modals = document.querySelectorAll('.modal');
+
+            modals.forEach(function(modal) {
+                // Get the button that opens the modal
+                var btn = document.querySelector(`[data-modal-id="${modal.id}"]`);
+
+                // Get the <span> element that closes the modal
+                var span = modal.getElementsByClassName("close")[0];
+
+                // When the user clicks the button, open the modal 
+                btn.onclick = function() {
+                    modal.style.display = "block";
+                    document.documentElement.style.overflow = 'hidden';
+                    document.body.style.overflow = 'hidden';
+                }
+
+                // When the user clicks on <span> (x), close the modal
+                span.onclick = function() {
+                    modal.style.display = "none";
+                    document.documentElement.style.overflow = 'auto';
+                    document.body.style.overflow = 'auto';
+                }
+
+                // When the user clicks anywhere outside of the modal, close it
+                window.onclick = function(event) {
+                    if (event.target == modal) {
+                        modal.style.display = "none";
+                        document.documentElement.style.overflow = 'auto';
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+            });
+
+        </script>
+
+
+{%endblock%}
+
+
+
+
+       
+   

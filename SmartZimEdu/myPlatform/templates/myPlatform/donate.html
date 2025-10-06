@@ -1,0 +1,218 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}Donate | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+    <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">Donate</p>
+        </div>
+    </section>
+
+    <!--Hero section-->
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Support Access to Quality Education</h1>
+            <p>Your contribution will provide access to quality education beyond the classroom. 100% of your online donation directly funds our holistic educational programming.</p>              
+        </div>
+        <div class="hero-image-section">
+            <img class="hero-image" src="{% static "Images/E-Wallet-pana.svg" %}">
+        </div>
+    </section>
+
+
+
+    <section>
+        <!--Why donate section-->
+
+        <div class="why-donate-to-smartzimedu">
+           <div class="title1">
+               <h2>Why donate to SmartZimEdu?</h2>
+           </div>
+           <div class="options">
+               <!--card #1-->
+               <div class="optionz">
+                   <div class="card-grp">
+                       <div class="img-bg">
+                           <img src="{% static "Images/Education-pana 2.svg" %}" class="option-image">
+                       </div>
+                   </div>
+                   <div class="card-grp">
+                       <span class = "option-title"><h5>Empowering Education</h5></span>
+                   </div>
+                   <div class="card-grp">
+                       <span class="option-description"><p>Your donation directly supports the development and maintenance of our innovative interactive learning platform, ensuring that students have access to quality educational resources.</p></span>
+                   </div>
+               </div>
+               <!--card #2-->
+               <div class="optionz">
+                   <div class="card-grp">
+                       <div class="img-bg">
+                           <img src="{% static "Images/Learning-cuate (1) 1.svg" %}" class="option-image">
+                       </div>
+                   </div>
+                   <div class="card-grp">
+                       <span class = "option-title"><h5>Bridging the Digital Divide</h5></span>
+                   </div>
+                   <div class="card-grp">
+                       <span class="option-description"><p>By donating, you help us bridge the digital gap in Zimbabwe, providing students with the necessary tools and technology to thrive in the digital age.</p></span>
+                   </div>
+               </div>
+               <!--card #3-->
+               <div class="optionz">
+                   <div class="card-grp">
+                       <div class="img-bg">
+                           <img src="{% static "Images/Education-bro 1.svg" %}" class="option-image">
+                       </div>
+                   </div>
+                   <div class="card-grp">
+                       <span class = "option-title"><h5>Enhancing Learning Experiences</h5></span>
+                   </div>
+                   <div class="card-grp">
+                       <span class="option-description"><p>Your contribution enables us to create engaging and interactive learning content that fosters critical thinking, problem-solving skills, and a love for learning among Zimbabwean students.</p></span>
+                   </div>
+               </div>
+
+           </div>
+       </div>
+   </section>
+
+   <section class="donate-section">
+    <div class="form-container">
+
+        <form id="donateForm">
+            <div id="donateType">
+              <button class="tab-btn active" data-tab-target="#oneTime">One Time</button>
+              <button class="tab-btn" data-tab-target="#recurring">Recurring</button>
+
+              <input type="hidden" id="donationType" name="donationType">
+              <input type="hidden" id="donationAmount" name="donationAmount">
+            </div>
+
+            <div id="oneTime" data-tab-content class="active">
+                <div class="oneTime-innerGoup">
+                    <div class="donate-group">
+                        <p class="donationType-title">choose a <b class="donationType-title">one time</b> amount</p>
+                    </div>
+                    <div class="donate-group">
+                        <div class="amount-and-currency-selector">
+                            <div class="amount-selector">
+                                <button class="amount-btn" data-amount="10">$10</button>
+                                <button class="amount-btn" data-amount="25">$25</button>
+                                <button class="amount-btn" data-amount="50">$50</button>
+                                <button class="amount-btn" data-amount="50">$75</button>
+                                <button class="amount-btn" data-amount="50">$100</button>
+                            </div>
+    
+                            <div class="currency-selector">
+                                <select id="currency">
+                                    <option value="USD" selected>USD</option>
+                                    <option value="ZAR">ZAR</option>
+                                    <option value="ZWL">ZWL</option>
+                                </select>
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+          
+            <div id="recurring" data-tab-content>
+                <div class="oneTime-innerGoup">
+                    <div class="donate-group">
+                        <p class="donationType-title">choose a <b class="donationType-title">monthly</b> amount</p>
+                    </div>
+                    <div class="donate-group">
+                        <div class="amount-and-currency-selector">
+                            <div class="amount-selector">
+                                <button class="amount-btn" data-amount="5">$5/month</button>
+                                <button class="amount-btn" data-amount="10">$10/month</button>
+                                <button class="amount-btn" data-amount="15">$15/month</button>
+                                <button class="amount-btn" data-amount="20">$20/month</button>
+                                <button class="amount-btn" data-amount="25">$25/month</button>
+                            </div>
+    
+                            <div class="currency-selector">
+                                <select id="currency">
+                                    <option value="USD" selected>USD</option>
+                                    <option value="ZAR">ZAR</option>
+                                    <option value="ZWL">ZWL</option>
+                                </select>
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="donorInfo">
+                <div class="donorInfo-group">
+                        <label for="first-name">First Name</label>
+                        <input type="text" id="first-name" name="FirstName" required>
+                </div>
+                <div class="donorInfo-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="LastName" required>
+                </div>
+                <div class="donorInfo-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="Email" required>
+                </div>
+                <div class="donorInfo-group">
+                    <label for="tel">Phone number</label>
+                    <input type="tel" id="tel" name="Tel" required>
+                </div>                  
+            </div>
+
+            <div id="donor-message">
+                <div class="donorInfo-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="Message" rows="3"></textarea>
+                </div> 
+            </div>
+            
+            <div class="submit-info">
+                <div class="firt-column">
+                    <p class="donationType-title">Donation amount</p>
+                    <label id="selectedAmount"></label>
+                </div>
+                <div class="second-column">
+                    <p class="donationType-title">Donate with preferred payment method</p>
+                    <button id ="paynow" type="submit"><img class="paynowIcon" src="{% static "Images/paynow.svg" %}"></button>
+                    <button type="submit">Donate</button>
+                </div>
+            </div>
+          
+            
+
+
+            <!-- HTML -->
+
+            
+
+          
+          </form>
+
+    </div>
+   </section>
+
+
+ 
+
+{%endblock%}
+
+    
+   

@@ -1,0 +1,97 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}Catalog - High school | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+    <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">Catalog - High school</p>
+        </div>
+    </section>
+
+
+    <!--Catalog hero section-->
+    <section class="catalog-hero-section">
+        <div class="catalog-group">
+            <h1 class="Ctalog-title">
+                Explore catalog
+            </h1>
+        </div>
+        <div class="catalog-group">
+            <div class="popular-label">
+                <span class="material-symbols-outlined">
+                    trending_up
+                    </span>
+                <h6 id="popular-label">Popular subjects</h6>
+            </div>
+            <div class="popular-subject-container" >
+                
+                {% for subject in popular_high_subjects %}
+                <!--card 1-->
+                <div  class="popular-subject-card" style="background-image: url({{subject.subjectThumbnail.url}}) ">
+                    <div class="inner-container">
+                        <h6 id="popular-label">Explore all</h6>
+                        <h4 id="popular-label-2"><a href = "{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}">{{subject.subjectName}}</a></h4>
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+                
+    </section>
+
+    <!--All subjects section-->
+    <section class="all-subjects-section">
+        <div class="inner-group-1">
+            <h2>All high school subjects</h2>
+        </div>
+        <div class="inner-group">
+
+            {% for subject in all_subjects %}
+
+                <!--Card #1-->
+            <div class="subject-card">
+                <div class="sub-card-grp">
+                    <label class="card-title">
+                        <span class="material-symbols-outlined">
+                            {{subject.subjectIcon}}
+                            </span>
+                        <h6 class = "card-title">{{subject.subjectName}}</h6>
+                    </label>
+                </div>
+                <div class="sub-card-grp">
+                    <img class="card-featured-image" src="{{subject.subjectThumbnail.url}}">
+                </div>
+                <div class="sub-card-grp"> 
+                    <span class="short-description">{{subject.shortDescription}}</span>
+                </div>
+                <div class="sub-card-grp">
+                    <a href="{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}" class="secondary-button"><span class ="txtlable">Start learning</span><i class="fa-solid fa-arrow-right"></i></a> 
+                </div>  
+            </div>
+
+            {% endfor %}
+
+
+        </div>
+
+    </section>
+
+ 
+
+{%endblock%}
+    
+ 

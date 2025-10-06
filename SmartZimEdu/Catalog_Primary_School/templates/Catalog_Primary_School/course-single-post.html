@@ -1,0 +1,326 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}{{course.course_name}} - {{subject.subject_name}} - Catalog - Primary School| SmartZimEdu{%endblock%}
+
+{%block content%}
+{% load custom_filters %}
+{% load static %}
+
+
+
+       <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}" class = "breadcrumb-inactive">Catalog - Primary school</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <a href="{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}" class = "breadcrumb-inactive">{{subject.subject_name}}</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">{{course.course_name}}</p>
+        </div>
+    </section>
+   
+    <section class = "course-content">
+        <div class = "course-main-content">
+            <div class="course-content-group">
+                <img class="course-featured-image" src="{{course.featured_image.url}}">
+            </div>
+            <div class="course-content-group-2">
+                <h2 class="course-name">{{course.course_name}}</h2>
+                <div class="rating-grp">
+                    <div class = "rating-students">
+                        {% for review in reviews|slice:":5" %}
+                            {% if review.learner.user_profile_image %}
+                                <img src="{{ review.learner.user_profile_image.url }}" alt="{{ review.learner.first_name }}" class = "reviewer-image">  
+                            {%else%}
+                                <img src="{% static "Images/user.svg" %}" alt="{{ review.learner.first_name }}" class = "reviewer-image">
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class = "avg-course-ratings"> 
+                        {% for i in "12345"|make_list %}
+                            {% if i|add:0 <= avg_rating.rating__avg %}
+                                <i class="fas fa-star"></i>  <!-- filled star icon -->
+                            {% else %}
+                                <i class="far fa-star"></i>  <!-- empty star icon -->
+                            {% endif %}
+                        {% endfor %}
+                        &nbsp&nbsp({{ reviews_count }} reviews)
+                    </div>
+                </div>
+                {% if is_enrolled  %}
+                <div class = "course-progress">
+                    {% if course_progress %}
+                        <div class="course-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: {{ course_progress.progress }}%;" aria-valuenow="{{ course_progress.progress }}" aria-valuemin="0" aria-valuemax="100">{{ course_progress.progress }}% Complete</div>
+                            </div>
+                            {{ course_progress.progress|floatformat:"0" }}%
+                        </div>
+                    {% else %}
+                        <p>You have not started this course yet.</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+                <form method="post" action="{% url 'enroll' course.id %}" class = "enrol-form">
+                    {% csrf_token %}
+                    {% if is_enrolled %}
+                        <button type="submit">
+                            <span class="txtlable">Continue Learning</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    {% else %}
+                        <button type="submit">
+                            <span class="txtlable">Enroll now</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    {% endif %}
+                </form>    
+            </div>
+            <div class="course-content-group">
+                <h5>Course description</h5>
+                <p class="course-description">{{course.course_description}}</p>
+            </div>
+            <div class="course-content-group">
+                <div class="inner-course-content">
+                    <div class="inner-course-group-content">
+                        <h5 class="syllabus">Course content</h5>
+                    </div>
+                    <div class="inner-course-group-content">
+        
+                        {% for module in module %}
+                        <div class="module-card">
+                            <div class="module-number">
+                                <div class="module-num-grp">
+                                    <span class="mod-num">Module</span>
+                                </div>
+                                <div class="module-num-grp">
+                                    <span class="mod-num-2">{{module.order}}</span>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-title-container">
+                                    <h6 class="module-title">
+                                        <div class="not-enrolled-message">You are not enrolled in this course.</div>
+                                        <a class="module-link" data-is-enrolled="{{ is_enrolled }}" href="{% url 'Catalog_Primary_School:module-single-post' subject_slug=module.course.primary_school_subject.slug course_slug=module.course.slug module_slug=module.slug %}?module={{ module.module_name }}" >{{module.module_name}}</a>
+                                    </h6>
+                                </div>
+                                <div class="module-subtopics-container">
+                                    {% for topic in module.module_topic_set.all %} 
+                                        <div class="topic-container">
+                                            <div class="not-enrolled-message">You are not enrolled in this course.</div>
+                                            <a class="module-link" data-is-enrolled="{{ is_enrolled }}" href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug %}">{{topic.topic_name}}</a>
+                                        </div>
+                                    {% endfor %} 
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+        
+                    </div>
+                </div>
+            </div>
+            <div class="course-content-group">
+                <div class="inner-course-content">
+                    <h5>Learner reviews</h5>
+                </div>
+                <div class="inner-learner-reviews">
+                    <div class = "avg-course-ratings">
+                        Average Rating: 
+                        {% for i in "12345"|make_list %}
+                            {% if i|add:0 <= avg_rating.rating__avg %}
+                                <i class="fas fa-star"></i>  <!-- filled star icon -->
+                            {% else %}
+                                <i class="far fa-star"></i>  <!-- empty star icon -->
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class = "course-reviews">
+                        {% for review in reviews %}
+                        <div class="course-review">
+                            <div class="column">
+                                <p class="review">{{review.your_review}}</p>
+                            </div>
+                            <div class="column-2">
+                                <div class="person-image-container">
+                                    {% if review.learner.user_profile_image %}
+                                        <img src="{{ review.learner.user_profile_image.url }}" alt="{{ review.learner.first_name }}" class = "reviewer-image">  
+                                    {%else%}
+                                        <img src="{% static "Images/user.svg" %}" alt="{{ review.learner.first_name }}" class = "reviewer-image">
+                                    {% endif %}  
+                                </div>
+                                <div class="review-inner-content">
+                                    <p class="reviewer-name">{{review.learner.first_name}} {{review.learner.last_name}}</p>
+                                    <p class="review-date">{{review.date_posted}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                            <p>No reviews yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% if user.is_authenticated and is_enrolled %}
+                <div class="course-content-group">
+                    <form method="post" class ="review-form">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <h5>Leave your review</h5>
+                        </div>
+                        <div class="rating-group">
+                            <p>Click the stars to rate this course</p>
+                            <div class="rating">
+                                {% for value, star in form.rating.field.choices %}
+                                    <input id="star{{ value }}" type="radio" name="{{ form.rating.name }}" value="{{ value }}">
+                                    <label for="star{{ value }}"></label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                        {{ form.your_review.label_tag }} {{ form.your_review }}
+                        </div>
+                        <div class = "form-group">
+                            <button type="submit">Submit review</button>
+                        </div>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+        <div class = "course-sidebar">
+            <div class = "sidebar-content">
+                <div class = "sidebar-group">
+                    <h5>Course Features</h5>
+                </div>
+                <div class = "sidebar-group">
+                    <div class = "item">
+                        <div class = "column">
+                            <span class="material-symbols-outlined">
+                                book
+                                </span>
+                            modules
+                        </div>
+                        <div class = "column">
+                            {{ total_modules }}
+                        </div>
+                    </div>
+                    <div class = "item">
+                        <div class = "column">
+                            <span class="material-symbols-outlined">
+                                order_play
+                                </span>
+                            lessons
+                        </div>
+                        <div class = "column">
+                            {{ total_lessons }}
+                        </div>
+                    </div>
+                    <div class = "item">
+                        <div class = "column">
+                            <span class="material-symbols-outlined">
+                                order_play
+                                </span>
+                            Exercises
+                        </div>
+                        <div class = "column">
+                            {{ total_exercises }}
+                        </div>
+                    </div>
+                    <div class = "item">
+                        <div class = "column">
+                            <span class="material-symbols-outlined">
+                                quiz
+                                </span>
+                            Quizzes
+                        </div>
+                        <div class = "column">
+                            {{ total_quizzes }}
+                        </div>
+                    </div>
+                    <div class = "item">
+                        <div class = "column">
+                            <span class="material-symbols-outlined">
+                                assignment_return
+                                </span>
+                            Tests
+                        </div>
+                        <div class = "column">
+                            {{total_tests}}
+                        </div>
+                    </div>
+                    <div class = "item">
+                        <div class = "column">
+                            {% for enrollment in enrollments %}
+                                {% if enrollment.learner.user_profile_image %}
+                                    <img src="{{ enrollment.learner.user_profile_image.url }}" alt="{{ enrollment.learner.first_name }}" class = "enrolled-learner-image">  
+                                {%else%}
+                                    <img src="{% static "Images/user.svg" %}" alt="{{ enrollment.learner.first_name }}" class = "enrolled-learner-image">
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class = "column">
+                            {{ enrollments_count }} students enrolled
+                        </div>
+                    </div>
+                </div>
+                <form method="post" action="{% url 'enroll' course.id %}" class = "sidebar-form">
+                    {% csrf_token %}
+                    {% if is_enrolled %}
+                        <button type="submit">
+                            <span class="txtlable">Continue Learning</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    {% else %}
+                        <button type="submit">
+                            <span class="txtlable">Enroll now</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    {% endif %}
+                </form>  
+            </div> 
+        </div>
+    </section>
+
+    <script>
+       
+        $(document).ready(function() {
+            var zIndex = $('.enrolled-learner-image').length;
+            $('.enrolled-learner-image').each(function() {
+                $(this).css('z-index', zIndex--);
+            });
+        });
+
+        document.querySelectorAll('.module-link').forEach(link => {
+            link.addEventListener('click', function(event) {
+                if (this.dataset.isEnrolled === 'False') {
+                    event.preventDefault();
+                    var messageBox = this.previousElementSibling;
+                    messageBox.style.display = 'block';
+                    setTimeout(function() {
+                        messageBox.style.display = 'none';
+                    }, 3000);
+                }
+            });
+        });
+    </script>
+
+
+ 
+
+{%endblock%}
+
+    
+   

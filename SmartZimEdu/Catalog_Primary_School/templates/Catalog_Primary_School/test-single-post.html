@@ -1,0 +1,216 @@
+{% extends "Catalog_Primary_School/base.html"%}
+
+{%block title%}
+
+
+{{module.moduleName}} - {{grade_level.grade_name}} - {{subject.subjectName}} - Catalog - Primary School| SmartZimEdu
+    
+
+{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+{% load dict_filters %}
+
+
+<section class = "quiz-wrapper">
+    <div class = "quiz-header">
+        <div class = "quiz-header-left">
+        </div>
+        <div class = "quiz-header-center">
+            <h6 class = "title">Module {{ module.order }} quiz: {{ module.module_name }}</h6>
+        </div>
+        <div class = "quiz-header-right">
+            <a href="javascript:history.back()" class="btn btn-primary"><span class="material-symbols-outlined">
+                close_small
+                </span></a>
+        </div>
+    </div>
+    <div class = "quiz-body">
+        <div class = "quiz-body-left">
+            <div class = "column">
+                <h5>Instructions:</h5>
+                <p>Your instruction is</p>
+            </div>
+            <div class = "column">
+                <div class = "inner-column">
+                    <span class="material-symbols-outlined">
+                        timer
+                        </span>
+                    <div class = "quiz-timeline">
+                        <p class = "title">Time remaining</p>
+                        <p class = "time">00:00:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class = "quiz-body-right">
+                
+                <form form action="" method="post" onsubmit="return displayRadioValue(event)" class = "topic-questions">
+                    {% csrf_token %}
+                    {% for question in questions %}
+                    <div class = "quiz-question">
+                        <div class = "questions-column">
+                            <h5 class = "title">Question {{ question.question_number  }}</h5>
+                            <p class = "question">{{ question.question_text }}</p>
+                            {% if question.question_image%}
+                            <img src="{{question.question_image.url}}"  class = "quiz-post-image" alt="Quiz Image">
+                            {% endif %}
+                        </div>
+                        <div class = "answers-column" >
+                            <div class = "quiz-options" >
+                                <div class="form-check" onclick="selectOption(this)">
+                                    <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_one" value="{{question.option_1}}">
+                                    <span class="answer-status" id="status_one{{question.question_number}}"></span> A. {{question.option_1}}
+                                    </label>
+                                </div>
+                                <div class="form-check" onclick="selectOption(this)">
+                                    <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_two" value="{{question.option_2}}">
+                                    <span class="answer-status" id="status_one{{question.question_number}}"></span> B. {{question.option_2}}
+                                    </label>
+                                </div>
+                                <div class="form-check" onclick="selectOption(this)">
+                                    <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_three" value="{{question.option_3}}">
+                                    <span class="answer-status" id="status_one{{question.question_number}}"></span> C. {{question.option_3}}
+                                    </label>
+                                </div>
+                                <div class="form-check" onclick="selectOption(this)">
+                                    <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_four" value="{{question.option_4}}">
+                                    <span class="answer-status" id="status_one{{question.question_number}}"></span> D. {{question.option_4}}
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Section for displaying correct answer with explanation-->
+                        <div class = "correct-answer">
+                            <input type="hidden" name="answerLabel" id="answerLabel{{question.question_number}}" value="{{question.correct_answer}}">
+                            <input type="hidden" name="explanationLabel" id="explanationLabel{{question.question_number}}" value="{{question.explanation}}">
+                            <div>{% include 'Catalog_Primary_School/messages.html' %}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <!--section with submit and finish quiz buttons-->
+                    <div class = "submit-column">
+                        <input class="submit-button" type="submit" value="Submit quiz" id="check" >
+                    </div>
+                </form>
+                
+        </div>
+    </div>
+    <div class = "quiz-footer">
+        
+    </div>
+</section>
+            
+<script>
+    
+    function selectOption(element) {
+        // Get the parent element of the clicked option
+        var parentElement = element.parentElement;
+
+        // Get all options
+        var allOptions = parentElement.querySelectorAll('.form-check');
+
+        // Reset the border color of all options
+        allOptions.forEach(function(option) {
+            option.style.borderColor = 'rgb(196, 196, 196)';
+            option.style.borderWidth = '1px';
+            var radioButton = option.querySelector('input[type="radio"]');
+            if (radioButton) {
+                radioButton.checked = false;
+            }
+        });
+
+        // Get the radio button of the clicked option
+        var selectedRadioButton = element.querySelector('input[type="radio"]');
+
+        // Select the clicked option and set its border color
+        selectedRadioButton.checked = true;
+        element.style.borderColor = 'rgb(255, 127, 0, 0.6)';
+        element.style.borderWidth = '1px';
+    }
+
+    // var checkBtn = document.getElementById('check');
+    var answerLabel = document.getElementById("answerLabel");
+    
+            
+    function displayRadioValue(event) {
+        event.preventDefault(); // Prevent form submission
+        var form = event.target.closest('form');
+        var questions = form.querySelectorAll('.quiz-question');
+        var allQuestionsAnswered = true;
+        var unansweredQuestion = null;
+
+        for (let question of questions) {
+            var optionSelected = question.querySelector('input[name^="option"]:checked');
+
+            if (!optionSelected) {
+                allQuestionsAnswered = false;
+                unansweredQuestion = question;
+                break; // Exit the loop as soon as an unanswered question is found
+            }
+        }
+
+        if (!allQuestionsAnswered) {
+            alert('Please answer all questions before submitting.');
+            unansweredQuestion.scrollIntoView({behavior: "smooth"}); // Scroll to the unanswered question
+            return false; // Prevent form submission
+        } else {
+            // Process answers only if all questions are answered
+            questions.forEach(question => {
+                var optionSelected = question.querySelector('input[name^="option"]:checked');
+                var selectedValue = optionSelected.value;
+                var questionNumber = optionSelected.name.replace('option', '');
+                var answerLabel = form.querySelector("#answerLabel" + questionNumber);
+                var explanationLabel = form.querySelector("#explanationLabel" + questionNumber);
+                var correctAnswer = answerLabel.value;
+                var explanation = explanationLabel.value;
+                var result_div = question.querySelector(".correct-answer");
+                var viewResultsButton = form.querySelector("#viewResultsButton");
+                var optionContainer = optionSelected.closest('.form-check'); // Get the parent container of the selected option
+                
+                
+
+                if (selectedValue == correctAnswer) {
+                    console.log("Correct");
+                    optionContainer.style.borderColor = 'green';
+                    optionContainer.style.borderWidth = '2px';
+
+                    var statusSpan = optionSelected.nextElementSibling; // Get the status span for the selected option
+                    statusSpan.innerHTML = '<span class="correct">Correct</span>'; // Update only the selected option
+
+                } else {
+                    console.log("Wrong");
+                    result_div.innerHTML = `
+                        <div class="h5 mb-3"><b class = "wrong"></b> <b>Correct answer:</b> ${correctAnswer}</div>
+                        <div class="h5 mb-3"><b>Explanation:</b> ${explanation}</div>
+                    `;
+                    optionContainer.style.borderColor = 'red';
+                    optionContainer.style.borderWidth = '2px';
+
+                    var statusSpan = optionSelected.nextElementSibling; // Get the status span for the selected option
+                    statusSpan.innerHTML = '<span class="wrong">Wrong</span>'; // Update only the selected option
+                
+                }
+            });
+            viewResultsButton.style.display = "block";
+            document.getElementById("check").disabled = true; // Disable the submit button after processing
+            questions.forEach(question => {
+                question.querySelectorAll('input[name^="option"]').forEach(radio => {
+                    radio.disabled = true; // Disable all options after submission
+                });
+            });
+        }
+    }
+
+    
+
+</script>
+
+
+
+
+{%endblock%}

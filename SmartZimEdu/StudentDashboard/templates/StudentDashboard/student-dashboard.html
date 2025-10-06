@@ -1,0 +1,412 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/png" href="{% static "Images/smartzimedu-favicon-color.png" %}">
+    <link rel="stylesheet" href="https://use.typekit.net/yib2ytf.css">
+    <script src = "{% static 'js/main.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" type="text/css" />
+    <script src="https://kit.fontawesome.com/e18bdc7826.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <title>{% block title %}{{user.first_name|upper}} {{user.last_name|upper}} | Dashboard | SmartZimEdu {% endblock %}</title>
+    
+</head>
+
+<body>
+    <section class="student-dashboard">
+
+        <div class="dashboard-sidebar">
+            <div class="logo">
+                <a href="{% url 'index' %}"><img src="{% static "Images/logo.svg" %}" alt="Logo" width="198"></a>
+            </div>
+
+            <div class="dashboard-tabs">
+                <div class="dashboard-tab">
+                    <button class="tablinks active" onclick="openTab(event, 'Dashboard')"><span class="material-symbols-outlined">
+                        school
+                        </span>Dashboard</button>
+                    <button class="tablinks" onclick="openTab(event, 'Subjects')"><span class="material-symbols-outlined">
+                        local_library
+                        </span>My courses</button>
+                    <button class="tablinks" onclick="openTab(event, 'Profile')"><span class="material-symbols-outlined">
+                        manage_accounts
+                        </span>My profile</button>
+
+                </div>
+            </div>
+
+            <div class="logout-tab">
+                <a class="tablinks" href="{% url 'student-logout' %}">
+                    <span class="material-symbols-outlined">
+                        logout
+                    </span>
+                    Logout
+                </a>
+            </div>
+
+        </div>
+        <div class="dashboard-content">
+
+            <div class="dashboard-header">
+                <div class="header-container">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" placeholder="search">
+                    </div>
+                    <div class="profile-image">
+                        {% if user.user_profile_image %}
+                        <img src="{{ user.user_profile_image.url }}" class="user-profile-image">  
+                        {% else %}
+                            <img src="{% static "Images/user.svg" %}" class="user-profile-image">
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-tab-content">
+                <div id="Dashboard" class="tabcontent">
+                    <div class="dashboard-banner">
+                        <div class="datetime">
+                            
+                                <div id="date">
+                                    <div class="date-group">
+                                        <span class="material-symbols-outlined">
+                                            calendar_clock
+                                            </span>
+                                    </div>
+                                    <div class="date-group">
+                                        <span class="date" id="dayname">Day</span>,
+                                        <span class="date" id="daynum">00</span>
+                                        <span class="date" id="month">Month</span>,
+                                        <span class="date" id="year">Year</span>
+                                    </div>
+                                    
+                                </div>
+    
+                                <div id="time">
+                                    <div class="date-group">
+                                        <span class="material-symbols-outlined">
+                                            schedule
+                                            </span>
+                                    </div>
+                                    <div class="date-group">
+                                        <span class="time" id="hour">00</span>:
+                                        <span class="time" id="minutes">00</span>:
+                                        <span class="time" id="seconds">00</span>
+                                        <span id="period">AM</span>
+                                    </div>
+                                </div>
+                        </div>
+                        <div class="second-row">
+                            <div class="banner-user-details">
+                                {% if user.user_profile_image %}
+                                <img src="{{ user.user_profile_image.url }}" class="user-profile-image">  
+                                {% else %}
+                                    <img src="{% static "Images/user.svg" %}" class="user-profile-image">
+                                {% endif %}
+                                <div class="user-details">
+                                    <div class="name-and-email">
+                                        <h4 class="name">Hi, {{user.first_name}} {{user.last_name}} <img class="waving-icon" src="{% static "Images/waving-hand-dark-skin-tone-svgrepo-com.svg" %}"></h4>
+                                        <p class="grade-level">{{user.grade_level}} student</p>
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                            
+                            <div id="banner-image">
+                                <img src="{% static "Images/college entrance exam-cuate 1.svg" %}" class="banner-image">
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="overview-content">
+                        <div class="section-title">
+                            <h4>Overview</h4>
+                        </div>
+                        <div class="overview-main-content">
+                            <div class="overview-group">
+                                <img class="overview-image" src="{% static "Images/emojione_books.svg" %}">
+                                <div class="content">
+                                    <h6 class="number-done">1</h6>
+                                    <p>Courses in progress</p>
+                                </div>
+                            </div>
+                            <div class="overview-group">
+                                <img class="overview-image" src="{% static "Images/emojione-v1_books.svg" %}">
+                                <div class="content">
+                                    <h6 class="number-done">0</h6>
+                                    <p>Courses completed</p>
+                                </div>
+                            </div>
+                            <div class="overview-group">
+                                <img class="overview-image" src="{% static "Images/fxemoji_openbook.svg" %}">
+                                <div class="content">
+                                    <h6 class="number-done">2hrs</h6>
+                                    <p>Read time</p>
+                                </div>
+                            </div>
+                            <div class="overview-group">
+                                <img class="overview-image" src="{% static "Images/video.svg" %}">
+                                <div class="content">
+                                    <h6 class="number-done">1hrs</h6>
+                                    <p>Watch time</p>
+                                </div>
+                            </div>
+                            <div class="overview-group">
+                                <img class="overview-image" src="{% static "Images/emojione_books.svg" %}">
+                                <div class="content">
+                                    <h6 class="number-done">2</h6>
+                                    <p>Quizzes attempted</p>
+                                </div>
+                            </div>
+                            <div class="overview-group">
+                                <img class="overview-image" src="{% static "Images/emojione_books.svg" %}">
+                                <div class="content">
+                                    <h6 class="number-done">15</h6>
+                                    <p>Assignments attempted</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subjects-enrolled-content">
+                        <div class="section-title">
+                            <h4>Courses you are taking</h4>
+                        </div>
+                        <div class="subjects-table">
+                            <table id="myTable">
+                                <tr>
+                                  <th>Course Title</th>
+                                  <th>Lessons Completed</th>
+                                  <th>Quizzes Completed</th>
+                                  <th>Exercies completed</th>
+                                  <th>Est duration</th>
+                                </tr>
+                                <tr>
+                                  <td id="column-content"><img class = "subject-img" src ="{% static "Images/chris-liverani-ViEBSoZH6M4-unsplash.jpg" %}">1st grade mathematics</td>
+                                  <td>10/15 <b>(67%)</b></td>
+                                  <td>26/45 <b>(57%)</b></td>
+                                  <td>12/20 <b>(60%)</b></td>
+                                  <td>10 weeks</td>
+                                </tr>
+                              </table>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div id="Subjects" class="tabcontent">
+                    <div class="mysubjects-content">
+                        <div class="section-title">
+                            <h4>My subjects</h4>
+                        </div>
+                        <div class="subjects-tab-section">
+                            <div class="tab-container">
+                                <button class="tab-button active" onclick="openTabs(event, 'in-progress')">In Progress</button>
+                                <button class="tab-button" onclick="openTabs(event, 'complete')">Completed</button>
+                              </div>
+    
+                            <div class="mySubjects-tab-content">
+                                <div id="in-progress" class="tab-panel">
+                                    <div class="in-progress">
+                                        <div class="enrolled-subject-card">
+                                            <div class="sub-card-grp">
+                                                <img class="card-featured-image" src="{% static "Images/grade_1_maths.jpg" %}">
+                                            </div>
+                                            <div class="sub-card-grp">
+                                                <label class="card-title">
+                                                    <h6 class = "card-title">1st grade mathematics</h6>
+                                                </label>
+                                            </div>
+                                            <div class="sub-card-grp"> 
+                                                <span class="short-description">Covers basic arithmetic, number sense, measurement, geometry, and problem-solving.</span>
+                                            </div>
+                                            <div class="sub-card-grp-progress"> 
+                                                <div class="progress">
+                                                    <div class="progress-bar" role="progressbar" style="width: 53%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                                                </div>
+                                                <div class="progress-details">
+                                                    <p id="progress-details">Lessons left: <b id="progress-details">10</b></p>
+                                                    <p id="progress-details">completed: <b id="progress-details">53%</b></p>
+                                                </div>
+                                            </div>  
+                                        </div>
+                                    </div>
+                                </div>
+                                  
+                                <div id="complete" class="tab-panel">
+                                    <div class="complete">
+                                        <!--Card #1-->
+                                        
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="Profile" class="tabcontent">
+                    <div class="profile-content">
+                        <div class="section-title">
+                            <h4>My profile</h4>
+                        </div>
+                        <div class="profile-form">
+                            <form method="post" class="register-form" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                {{ form.non_field_errors }}
+                                <div class="image-container">
+                                    {% if user.user_profile_image %}
+                                    <img src="{{ user.user_profile_image.url }}" class="user-profile-image">
+                                    <input type="file" id="{{ form.user_profile_image.id_for_label }}" name="{{ form.user_profile_image.html_name }}" style="display: none;">
+                                    <label for="{{ form.user_profile_image.id_for_label }}" class="choose-button">Choose Image</label>
+                                    {% else %}
+                                    <img src="{% static "Images/user-circle-svgrepo-com (1).svg" %}" class="user-profile-image">
+                                    <input type="file" id="{{ form.user_profile_image.id_for_label }}" name="{{ form.user_profile_image.html_name }}" style="display: none;">
+                                    <label for="{{ form.user_profile_image.id_for_label }}" class="choose-button">Choose Image</label>
+                                    {% endif %}
+                                </div>
+                                <div class="profile-group">
+                                    <div class ="profile-field">
+                                        {{ form.first_name.label_tag }} {{ form.first_name }}
+                                    </div>
+                                    <div class ="profile-field">
+                                        {{ form.last_name.label_tag }} {{ form.last_name }}
+                                    </div>
+                                </div>
+                                <div class="profile-group">
+                                    <div class ="profile-field">
+                                        {{ form.email.label_tag }} {{ form.email }}
+                                    </div>
+                                    <div class ="profile-field">
+                                        {{ form.phone_number.label_tag }} {{ form.phone_number }}
+                                    </div>
+                                </div>
+                                <div class="profile-group">
+                                    <div class ="profile-field">
+                                        {{ form.grade_level.label_tag }} {{ form.grade_level }}
+                                    </div>
+                                </div>
+                                <div class="profile-group">
+                                    <div class ="profile-field">
+                                        {{ form.biography.label_tag }} {{ form.biography }}
+                                    </div>
+                                </div>
+                                <button type="submit">Update</button>
+                            </form>   
+                        </div>
+                    </div>
+                </div>
+
+                <div id="Achievements" class="tabcontent">
+                    <h2>Achievements</h2>
+                    <p>Achievements content goes here</p>
+
+                    <button class="button">Click Me</button>
+
+                      
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </section>
+
+
+
+
+    <!--Subjects table-->
+    <script>
+        var table = document.getElementById("myTable");
+        
+        // Sort table by clicking on header cells
+        var rows = table.rows;
+        for (var i = 0; i < rows.length; i++) {
+          rows[i].addEventListener("click", function() {
+            var table = this.parentNode;
+            var rows = table.rows;
+            var switching = true;
+            var i = 0;
+            while (switching) {
+              switching = false;
+              for (i = 0; i < rows.length - 1; i++) {
+                var currentRow = rows[i];
+                var nextRow = rows[i + 1];
+                var firstCell = currentRow.cells[0];
+                var secondCell = nextRow.cells[0];
+                if (firstCell.innerHTML.toLowerCase() > secondCell.innerHTML.toLowerCase()) {
+                  switching = true;
+                  currentRow.parentNode.insertBefore(nextRow, currentRow);
+                }
+              }
+            }
+          });
+        }
+        </script>
+
+
+
+
+
+
+
+    <!--JS for updating date and time-->
+
+    <script>
+        // JavaScript code
+
+        function updateDateTime() {
+            const now = new Date();
+
+            const daynames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+            const dayName = daynames[now.getDay()];
+            const dayNum = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+
+            const hour = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const period = hour >= 12 ? "PM" : "AM";
+
+            document.getElementById("dayname").textContent = dayName;
+            document.getElementById("daynum").textContent = dayNum;
+            document.getElementById("month").textContent = monthName;
+            document.getElementById("year").textContent = year;
+
+            document.getElementById("hour").textContent = hour;
+            document.getElementById("minutes").textContent = minutes;
+            document.getElementById("seconds").textContent = seconds;
+            document.getElementById("period").textContent = period;
+        }
+
+        updateDateTime(); // Display initial date/time
+        setInterval(updateDateTime, 1000); // Update every second
+
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tab = urlParams.get('tab');
+            if (tab) {
+                openTab(null, tab);
+            }
+        };
+
+    </script>
+
+
+
+
+</body>
+</html>
+    
+
+
+

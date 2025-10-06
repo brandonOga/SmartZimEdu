@@ -1,0 +1,51 @@
+{% extends "Learners/base.html"%}
+
+{%block title%}Login | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+ 
+
+ <section class="login-section">
+   
+        <div class="login-form-section">
+            <form method = "post" class="register-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <h6>Login to SmartZimEdu</h6>
+                </div>
+                <div class="form-group">
+                    {{ form.username.label_tag }} {{ form.username }}
+                </div>
+                <div class="form-group">
+                    {{ form.password.label_tag }} {{ form.password }}
+                </div>
+                <div class="form-group">
+                    <div class="inner-grp">
+                        <button type="submit">Login<i class="fa-solid fa-arrow-right"></i></button>
+                        <span class="agreement"><a href="#">Forgot passowrd</a></span>
+                    </div>
+                </div>
+                {% if messages %}
+                    <ul class="messages">
+                        {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                <div class="form-group">
+                    <span class="login-or-signup">
+                        Don’t have and account?&nbsp;<a href="{% url 'student-sign-up' %}">Sign up for free</a>
+                    </span>
+                </div>
+            </form>
+        </div>
+        <div class="login-image-container">
+            <img class="login-image" src="{% static "Images/Login-cuate.svg" %}">
+        </div>
+    
+</section>
+
+{%endblock%}

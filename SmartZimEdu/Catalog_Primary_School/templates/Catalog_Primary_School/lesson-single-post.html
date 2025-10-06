@@ -1,0 +1,259 @@
+{% extends "myPlatform/base-2.html"%}
+
+{% block title %}
+    {% if lessons %}
+        {{ lessons.0.lesson_title }} - {{ topic.topic_name }} - {{ module.module_name }} - {{ course.course_name }} - {{ subject.subject_name }} - Catalog - Primary School| SmartZimEdu
+    {% else %}
+        {{ topic.topic_name }} - {{ module.module_name }} - {{ course.course_name }} - {{ subject.subject_name }} - Catalog - Primary School| SmartZimEdu
+    {% endif %}
+{% endblock %}
+
+
+
+{%block content%}
+
+{% load static %}
+
+{% load dict_key %}
+{% load dict_filters %}
+
+
+
+
+<section class="moduleContentWrapper">
+
+    <div class = "module-column">
+        <div class="moduleSidebar">
+            <div class ="course-info">
+                <div class="subjectInfoGrp">
+                    <img src="{{course.featured_image.url}}" class="courseImage">
+                </div>
+                <div class="subjectInfoGrp">
+                    <h6>{{course.course_name}}</h6>
+                </div>
+            </div>
+    
+            <div class = "TopicInfo">
+                <div class = "prev-topic">
+                    {% if previous_topic %}
+                        <a  href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=previous_topic.slug %}?lesson={{ previous_topic.title }}" id="prev-topic-button"><i class="fa-solid fa-angle-left"></i></a>
+                    {% endif %}
+                </div>
+                <div class = "topic-name">
+                    <p id = "topic-name">Topic {{topic.order}}:&nbsp{{topic.topic_name}}</p>
+                </div>
+                <div class = "next-topic">
+                    {% if next_topic %}
+                        <a  href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=next_topic.slug %}?lesson={{ next_topic.title }}" id="next-topic-button"><i class="fa-solid fa-angle-right"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+    
+            <div class="moduleTabs">
+                {% for lesson in lessons  %}
+                <button class="moduletablinks {% if forloop.first %}active{% endif %}" onclick="openLesson(event, '{{lesson.lesson_title}}')"><span class="material-symbols-rounded">{{lesson.lesson_icon}}</span>{{lesson.lesson_title}}</button> 
+            
+                <!-- Add a new button for quiz questions -->
+                {% for practice in lesson.exercise %}
+                <button class="moduletablinks" onclick="openLesson(event, 'Lesson {{ forloop.parentloop.counter }} quiz ')"><span class="material-symbols-rounded">Quiz</span>{{practice.exercise_name}}</button>
+                {% endfor %}
+                {% endfor %}
+            </div>   
+        </div>
+    </div>
+
+            
+    {% for lesson in lessons %}
+            
+    <div id="{{lesson.lesson_title}}" class="tabcontent {% if forloop.first %}active{% endif %}">
+
+        <div class = "module-column">
+            <div class = "moduleTabcontent" id = "lessonTab">
+
+                                     
+                <div class="breadcrumb-singleposts">
+                    <div class="breadcrumb-group">
+                        <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}" class = "breadcrumb-inactive">Catalog - Primary school</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href = "{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}" class="breadcrumb-inactive">{{subject.subject_name}}</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href = "{% url 'Catalog_Primary_School:course-single-post' subject_slug=subject.slug course_slug=course.slug %}" class="breadcrumb-inactive">{{course.course_name}}</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href="{% url 'Catalog_Primary_School:module-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug %}?module={{ module.module_name }}" class="breadcrumb-inactive">{{module.module_name}}</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive">{{topic.topic_name}}</p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-active">{{lesson.lesson_title }}</p>
+                    </div>
+                </div>
+    
+                <div class = "lesson-content">
+                    <div class = "lesson-title">
+                        <h4>Lesson {{lesson.order}}: {{lesson.lesson_title}}</h4>
+                    </div>
+                    <div class = "text-and-video-lesson">
+                        {% if lesson.text_Lesson_content %}
+                        <div class = "text-lesson-container">
+                            <p>{{lesson.text_Lesson_content }}</p>
+                        </div>
+                        {% endif %}
+                        {% if lesson.video_Lesson_url %}
+                        <div class="video-container">
+                            <iframe src="{{lesson.video_Lesson_url}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <div class = "video-details">
+                                <p>{{lesson.video_Lesson_description}}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class = "lesson-nav">
+                        <div class = "prev">
+                            {% if previous_lesson %}
+                                <a class="secondary-button" href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug lesson_slug=previous_lesson.slug %}?lesson={{ previous_lesson.lesson_title }}" id="prev-button"><i class="fa-solid fa-arrow-left"></i>Previous Lesson</a>
+                            {% endif %}
+                        </div>
+                        <div class ="lesson-status">
+                            {% if lesson.completed %}
+                                <span class="label label-success">Completed<i class="fa-solid fa-check"></i></span>
+                            {% else %}
+                                <a href="{% url 'mark_lesson_completed' lesson.id %}" class="btn btn-primary">Mark as Completed</a>
+                            {% endif %}
+                        </div>
+                        <div class = "next">
+                            {% if next_lesson %}
+                                <a class="secondary-button" href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug lesson_slug=next_lesson.slug %}?lesson={{ next_lesson.lesson_title }}" id="next-button">Next Lesson<i class="fa-solid fa-arrow-right"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            
+    </div>  
+    
+    {% for practice in lesson.exercise %}
+        <div id="Lesson {{ forloop.parentloop.counter }} quiz " class="tabcontent" style="display: none;">
+            <div class = "lesson_quiz">
+                <div class = "inner-container">
+                    <div class = "column">
+                        <h3>Lesson {{lesson.order}} exercise: {{practice.exercise_name}}</h3>
+                        <p>{{practice.description}}</p>
+                        {% if practice.slug and practice.id %}
+                            <a class="primary-button" href=" {% url 'Catalog_Primary_School:exercise-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug lesson_slug=lesson.slug exercise_slug=practice.slug %} ">Take exercise</a>
+                        {% endif %}
+                    </div>
+                    <div class = "column">
+                        <img src="{% static "Images/quiz time.svg" %}" alt="Quiz Image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    {% endfor %}
+
+    
+        
+   
+
+
+    <script>
+
+        function scrollToActiveTab() {
+            var activeTab = document.querySelector('.moduletablinks.active');
+            if (activeTab) {
+                activeTab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var lesson_title = urlParams.get('lesson');
+
+        // Remove "active" class from all tabs
+        var tablinks = document.getElementsByClassName("moduletablinks");
+        for (var i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+
+        // If lesson title is found in URL, use it to activate the correct tab
+        if (lesson_title) {
+            document.getElementById(lesson_title).style.display = "block";
+            var active_tab = document.querySelector(`.moduletablinks[onclick="openLesson(event, '${lesson_title}')"]`);
+            if (active_tab) {
+                active_tab.className += " active";
+            }
+        } else {
+            // If no lesson title is found in URL, activate the first lesson tab for the related topic
+            var firstLessonTitle = document.querySelector('.moduletablinks').getAttribute('onclick').split("'")[1];
+            document.getElementById(firstLessonTitle).style.display = "block";
+            document.querySelector('.moduletablinks').className += " active";
+            lesson_title = firstLessonTitle;
+        }
+
+        // Update the document title when the page is loaded
+        document.title = lesson_title + "- {{topic.topic_name}} - {{module.module_name}} - {{course.course_name}} - {{subject.subject_name}} - Catalog - Primary School| SmartZimEdu";
+
+        function openLesson(evt, lesson_title) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("moduletablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(lesson_title).style.display = "block";
+            evt.currentTarget.className += " active";
+
+            // Check if the current topic has lessons
+            if (lessons.length > 0) {
+                var firstLessonTab = document.querySelector('.moduletablinks');
+                firstLessonTab.className += " active";
+            }
+
+             // Scroll to the active tab
+            scrollToActiveTab();
+
+            // Update the document title
+            document.title = lesson_title + "- {{topic.topic_name}} - {{module.module_name}} - {{course.course_name}} - {{subject.subject_name}} - Catalog - Primary School| SmartZimEdu";
+        }  
+
+
+        
+    </script>
+
+    
+
+
+    
+</section>
+
+
+
+{%endblock%}

@@ -1,0 +1,50 @@
+{% extends "Learners/base.html"%}
+
+{%block title%}Sign Up | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+<section class="login-section">
+       
+    <div class="login-form-section">
+        <form method = "post" class="register-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <h6>Get started for free</h6>
+            </div>
+            <div class="form-group">
+                {{ form.email.label_tag }} {{ form.email }}
+            </div>
+            <div class="form-group">
+                {{ form.password1.label_tag }} {{ form.password1 }}
+                <span class="error">{{ form.password1.errors }}</span>
+            </div>
+            <div class="form-group">
+                {{ form.password2.label_tag }} {{ form.password2 }}
+                <span class="error">{{ form.password2.errors }}</span>
+            </div>
+            {% for message in messages %}
+                <div{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</div>
+            {% endfor %}
+            <div class="form-group">
+                <div class="inner-grp">
+                    <button type="submit">Sign up<i class="fa-solid fa-arrow-right"></i></button>
+                    <span class="agreement">By signing up for SmartZimEdu, you agree to SmartZimEdu's <a href="{% url 'terms-of-use' %}">Terms of use</a> & <a href="{% url 'privacy-policy' %}">Privacy policy</a></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <span class="login-or-signup">
+                    Don’t have and account?&nbsp;<a href="{% url 'student-login' %}">Login</a>
+                </span>
+            </div>
+        </form>
+    </div>
+    <div class="login-image-container">
+        <img class="login-image" src="{% static "Images/Sign up-cuate.svg" %}">
+    </div>
+
+</section>
+
+{%endblock%}

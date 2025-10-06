@@ -1,0 +1,177 @@
+{% extends "myPlatform/base.html"%}
+
+{%block title%}Privacy policy | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+    <!--Breadcrumb-->
+    <section class="breadcrumb">
+        <div class="breadcrumb-group">
+            <a href="{% url 'index'%}" class="breadcrumb-inactive">Home</a>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+        </div>
+        <div class="breadcrumb-group">
+            <p class="breadcrumb-active">Privacy policy</p>
+        </div>
+    </section>
+
+    <!--Hero section-->
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Privacy policy</h1>
+            <p>Last updated: 31 October 2023</p>              
+        </div>
+        <div class="hero-image-section">
+            <img class="hero-image" src="{% static "Images/Privacy policy-amico.svg" %}">
+        </div>
+    </section>
+
+    <!--Privacy policy section-->
+    <section class="terms-and-conditions-section">
+        <div class="terms-group">
+            <p>Welcome to SmartZimEdu! This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our website and services. By accessing or using SmartZimEdu, you agree to the terms outlined in this Privacy Policy.</p>
+        </div>
+
+        <!--Policy 1-->
+        <div class="terms-group">
+            <div class="terms-title">
+                <h6>Information We Collect</h6>
+            </div>
+            <div class="policy-description">
+                <div class = "policy-title-2">
+                    <p>Personal Information</p>
+                </div>
+                <div class="policy-inner">
+                    <p>We may collect personal information from you, including but not limited to:</p>
+                    <ol type="a" class="policy-list">
+                        <li>Name</li>
+                        <li>Email address</li>
+                        <li>Contact information</li>
+                        <li>Billing details for premium services</li>
+                    </ol> 
+                </div>
+                
+            </div>
+            <div class="policy-description">
+                <div class = "policy-title-2">
+                    <p>Non-personal Information</p>
+                </div>
+                <div class="policy-inner">
+                    <p>We also gather non-personal information such as:</p>
+                    <ol type="a" class="policy-list">
+                        <li>Device information</li>
+                        <li>Browser type</li>
+                        <li>IP address</li>
+                        <li>Usage data</li>  
+                    </ol> 
+                </div>
+                
+            </div>
+        </div>
+
+        <!--Policy 2-->
+        <div class="terms-group">
+            <div class="terms-title">
+                <h6>How We Use Your Information</h6>
+            </div>
+            <div class="policy-description">
+                <div class="policy-inner">
+                    <p>We use the collected information for various purposes, including:</p>
+                    <ol type="a" class="policy-list">
+                        <li>Providing and improving our services</li>
+                        <li>Personalizing your experience</li>
+                        <li>Communicating with you</li>
+                        <li>Processing payments for premium services</li>
+                        <li>Analyzing usage trends</li>
+                    </ol> 
+                </div>
+                
+            </div>
+        </div>
+
+        <!--Policy 3-->
+        <div class="terms-group">
+            <div class="terms-title">
+                <h6>Cookies and Similar Technologies</h6>
+            </div>
+            <div class="policy-description">
+                <div class="policy-inner">
+                    <p>SmartZimEdu uses cookies and similar technologies to enhance your experience, track usage patterns, and collect information. You can manage your cookie preferences through your browser settings.</p> 
+                </div>
+                
+            </div>
+        </div>
+
+        
+        <!--Policy 4-->
+        <div class="terms-group">
+            <div class="terms-title">
+                <h6>Data Security</h6>
+            </div>
+            <div class="policy-description">
+                <div class="policy-inner">
+                    <p>We prioritize the security of your information. However, no method of transmission over the internet or electronic storage is entirely secure. We strive to use commercially acceptable means to protect your personal information but cannot guarantee absolute security.</p> 
+                </div>
+                
+            </div>
+        </div>
+
+        <!--Policy 5-->
+        <div class="terms-group">
+            <div class="terms-title">
+                <h6>Sharing Your Information</h6>
+            </div>
+            <div class="policy-description">
+                <div class="policy-inner">
+                    <p>We do not sell or rent your personal information to third parties. However, we may share your information in the following instances:</p>
+                    <ol type="a" class="policy-list">
+                        <li>With your consent</li>
+                        <li>To comply with legal obligations</li>
+                        <li>To protect and defend our rights and property</li>
+                    </ol> 
+                </div>
+                
+            </div>
+        </div>
+
+         <!--Policy 6-->
+         <div class="terms-group">
+            <div class="terms-title">
+                <h6>Changes to This Privacy Policy</h6>
+            </div>
+            <div class="policy-description">
+                <div class="policy-inner">
+                    <p>We reserve the right to update our Privacy Policy. Any changes will be posted on this page with a revised date.</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <!--Policy 7-->
+        <div class="terms-group">
+            <div class="terms-title">
+                <h6>Contact us</h6>
+            </div>
+            <div class="policy-description">
+                <div class="policy-inner">
+                    <p>If you have any questions or concerns regarding our Privacy Policy, please contact us at [contact@smartzimedu.com].</p>
+                </div>
+                
+            </div>
+        </div>
+       
+
+        
+    </section>
+
+
+{%endblock%}
+
+
+
+

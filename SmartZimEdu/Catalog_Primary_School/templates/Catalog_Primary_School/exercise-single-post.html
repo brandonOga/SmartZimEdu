@@ -1,0 +1,392 @@
+{% extends "Catalog_Primary_School/base.html"%}
+
+{%block title%}
+
+
+{{exercise.exercise_name}} exercise - {{lesson.lesson_title}} lesson - {{topic.topic_name}} - {{module.module_name}} - {{course.course_name}} - {{subject.subject_name}} - Catalog - Primary School| SmartZimEdu
+    
+
+{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+{% load dict_filters %}
+
+
+<section class = "exercise-wrapper">
+    <div class = "exercise-header">
+        <div class = "quiz-header-left">
+        </div>
+        <div class = "quiz-header-center">
+            <h6 class = "title">Lesson {{ topic.order }} exercise: {{ lesson.lesson_title }}</h6>
+        </div>
+        <div class = "quiz-header-right">
+            <a href="javascript:history.back()" class="btn btn-primary"><span class="material-symbols-outlined">
+                close_small
+                </span></a>
+        </div>
+    </div>
+    <div class = "exercise-body">
+        <form form action="" method="post" onsubmit="return displayRadioValue(event)" class = "exercise-column">
+            {% csrf_token %}
+            {% for question in questions %}
+            <div class="question-container" id="question{{question.question_number}}">   
+                <div class = "exercise-question">
+                    <div class = "questions-column">
+                        <h5 class = "title">Question {{ question.question_number  }}</h5>
+                        <p class = "question">{{ question.question_text }}</p>
+                        {% if question.question_image%}
+                        <img src="{{question.question_image.url}}"  class = "quiz-post-image" alt="Quiz Image">
+                        {% endif %}
+                    </div>
+                    <div class = "answers-column" >
+                        <div class = "exercise-options" >
+                            <div class="form-check" onclick="selectOption(this)">
+                                <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_one" value="{{question.option_1}}">
+                                <span class="answer-status" id="status_one{{question.question_number}}"></span> A. {{question.option_1}}
+                                </label>
+                            </div>
+                            <div class="form-check" onclick="selectOption(this)">
+                                <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_two" value="{{question.option_2}}">
+                                <span class="answer-status" id="status_one{{question.question_number}}"></span> B. {{question.option_2}}
+                                </label>
+                            </div>
+                            <div class="form-check" onclick="selectOption(this)">
+                                <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_three" value="{{question.option_3}}">
+                                <span class="answer-status" id="status_one{{question.question_number}}"></span> C. {{question.option_3}}
+                                </label>
+                            </div>
+                            <div class="form-check" onclick="selectOption(this)">
+                                <input class="form-check-input" type="radio" name="option{{question.question_number}}" id="option_four" value="{{question.option_4}}">
+                                <span class="answer-status" id="status_one{{question.question_number}}"></span> D. {{question.option_4}}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Section for displaying correct answer with explanation-->
+                    <div class = "correct-answer">
+                        <input type="hidden" name="answerLabel" id="answerLabel{{question.question_number}}" value="{{question.correct_answer}}">
+                        <input type="hidden" name="explanationLabel" id="explanationLabel{{question.question_number}}" value="{{question.explanation}}">
+                        <div>{% include 'Catalog_Primary_School/messages.html' %}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <!--section with submit and finish quiz buttons-->
+            <div class="submit-column">
+                <button type="button" id="prevBtn">Previous</button>
+                <input class="submit-button" type="submit" value="Check answer" id="check">
+                <button type="button" id="nextBtn">Next</button>
+                <button type="button" id="viewResultsButton" style="display:none;" onclick="showResultsModal()">View Results</button>
+            </div>
+            <input type="hidden" id="score" name="score" value="0">
+        </form>   
+    </div>
+    <!-- Results Modal Structure -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeResultsModal()">&times;</span>
+            <div class = "result-div">
+                <div class = "result-score">
+                    Your score
+                    <div id="scoreDisplay"></div>
+                </div>
+                <div id="resultsContent"></div>
+                <p>Click complete to finish and earn a quiz completion badge</p>
+                <form action="{% url 'mark_exercise_completed' exercise.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="modal-primary">Mark as Completed</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class = "exercise-footer">
+        <div class ="column-1">
+            <progress id="progressBar" value="1" max="{{ questions|length }}"></progress>
+            <span id="questionNumberDisplay">Question 1 of {{ questions|length }}</span>
+        </div>
+        <div class = "column-2">
+            <div class ="icon-div">
+            </div>
+            <div class = "timer-div">
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .modal {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        align-content: center;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        overflow: none;
+        background-color: rgb(0,0,0);
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-primary{
+        padding: 15px 50px 15px 30px;
+        background-color: rgb(255, 127, 0);
+        color:#000;
+        text-decoration: none;
+        border-radius:  5px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 15px;
+        align-items: center;
+        box-shadow: 3px 3px 5px 0px rgba(00, 00, 00, 0.2);
+        border:none;
+        font-size:inherit;
+    }
+
+    .modal-primary:hover{
+        background-color: rgb(0, 128, 255);
+        color:#fff;
+        font-size:inherit;
+    }
+
+    .modal-tertiary:hover{
+        color: rgb(0, 128, 255);
+    }
+
+    .modal-tertiary{
+        border: none;
+        text-decoration: underline;
+        font-size: inherit;
+    }
+
+    .result-div, .result-score {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: transparent;
+
+    }
+
+    .result-div{
+        row-gap: 30px;
+    }
+    
+    .result-score{
+        border-radius: 50%;
+        width: 150px;
+        height: 150px;
+        background-color: rgb(255, 127, 0, 0.5);
+    }
+
+    #scoreDisplay{
+        background-color: transparent;
+        font-size: 3em;
+        font-weight: 900;
+    }
+
+    .mb-3{
+        background-color: transparent;
+    }
+
+    .modal-content {
+        position: relative; /* Ensure the pseudo-element is positioned relative to this container */
+        padding: 50px;
+        border: 1px solid #888;
+        width: 80%;
+        z-index: 1; /* Ensure content is above the pseudo-element */
+    }
+
+    .modal-content::before {
+        content: ""; 
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url(/static/Images/Confetti.svg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        opacity: 0.5; 
+        z-index: -1; 
+    }
+    
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    
+    .close:hover,
+    .close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+    }
+    </style>
+            
+<script>
+    
+    var progressBar = document.getElementById('progressBar');
+
+    function selectOption(element) {
+        // Get the parent element of the clicked option
+        var parentElement = element.parentElement;
+
+        // Get all options
+        var allOptions = parentElement.querySelectorAll('.form-check');
+
+        // Reset the border color of all options
+        allOptions.forEach(function(option) {
+            option.style.borderColor = 'rgb(196, 196, 196)';
+            option.style.borderWidth = '1px';
+            var radioButton = option.querySelector('input[type="radio"]');
+            if (radioButton) {
+                radioButton.checked = false;
+            }
+        });
+
+        // Get the radio button of the clicked option
+        var selectedRadioButton = element.querySelector('input[type="radio"]');
+
+        // Select the clicked option and set its border color
+        selectedRadioButton.checked = true;
+        element.style.borderColor = 'rgb(0, 128, 255, 0.6)';
+        element.style.backgroundColor = 'rgba(0, 128, 255, 0.01)';
+        element.style.borderWidth = '2px';
+    }
+
+    // var checkBtn = document.getElementById('check');
+    var answerLabel = document.getElementById("answerLabel");
+
+    function showResultsModal() {
+        var modal = document.getElementById("resultsModal");
+        modal.style.display = "flex";
+    }
+    
+    function closeResultsModal() {
+        var modal = document.getElementById("resultsModal");
+        modal.style.display = "none";
+    }
+    
+    function displayRadioValue(event) {
+        event.preventDefault(); // Prevent form submission
+        var unansweredQuestions = false;
+        var form = event.target.closest('form');
+        var questions = form.querySelectorAll('.exercise-question');
+        var resultsContent = document.getElementById("resultsContent");
+        var scoreDisplay = document.getElementById("scoreDisplay");
+        var score = 0;
+        resultsContent.innerHTML = ""; // Clear previous results
+    
+        // Process answers
+        questions.forEach(question => {
+            var optionSelected = question.querySelector('input[name^="option"]:checked');
+            var selectedValue = optionSelected ? optionSelected.value : null; // Check if an option is selected
+            var questionNumber = optionSelected ? optionSelected.name.replace('option', '') : null; // Check if an option is selected
+            var answerLabel = form.querySelector("#answerLabel" + questionNumber);
+            var explanationLabel = form.querySelector("#explanationLabel" + questionNumber);
+            var correctAnswer = answerLabel ? answerLabel.value : null; // Check if an option is selected
+            var explanation = explanationLabel ? explanationLabel.value : null; // Check if an option is selected
+            var optionContainer = optionSelected ? optionSelected.closest('.form-check') : null; // Get the parent container of the selected option
+    
+            if (selectedValue == correctAnswer) {
+                console.log("Correct");
+                optionContainer.style.borderColor = 'green';
+                optionContainer.style.backgroundColor = 'rgba(0, 128, 0, 0.05)';
+                optionContainer.style.borderWidth = '2px';
+    
+                var statusSpan = optionSelected.nextElementSibling; // Get the status span for the selected option
+                statusSpan.innerHTML = '<span class="correct">Correct</span>'; // Update only the selected option
+    
+                resultsContent.innerHTML += `
+                    <div class="h5 mb-3"><b>Question ${questionNumber}:</b> Correct Answer</div>
+                    <div class="h5 mb-3"><b>Explanation:</b> ${explanation}</div>
+                `;
+                score++;
+            } else if (selectedValue != null) { // Only process if an option is selected
+                console.log("Wrong");
+                optionContainer.style.borderColor = 'red';
+                optionContainer.style.backgroundColor = 'rgba(255, 0, 0, 0.05)';
+                optionContainer.style.borderWidth = '2px';
+    
+                var statusSpan = optionSelected.nextElementSibling; // Get the status span for the selected option
+                statusSpan.innerHTML = '<span class="wrong">Wrong</span>'; // Update only the selected option
+    
+                resultsContent.innerHTML += `
+                    <div class="h5 mb-3"><b>Question ${questionNumber}:</b> Wrong Answer</div>
+                    <div class="h5 mb-3"><b>Correct answer:</b> ${correctAnswer}</div>
+                    <div class="h5 mb-3"><b>Explanation:</b> ${explanation}</div>
+                `;
+            }
+        });
+    
+        // Display the score
+        scoreDisplay.innerHTML = `<div class="h5 mb-3"> ${score} </div>`;
+        document.getElementById("score").value = score; // Store the score in the hidden input field
+    
+        document.getElementById("viewResultsButton").style.display = "block";
+        document.getElementById("check").disabled = true; // Disable the submit button after processing
+        questions.forEach(question => {
+            question.querySelectorAll('input[name^="option"]').forEach(radio => {
+                radio.disabled = true; // Disable all options after submission
+            });
+        });
+    }
+    
+    var currentQuestion = 1;
+    var totalQuestions = {{ questions|length }};
+    
+    document.getElementById('prevBtn').addEventListener('click', function() {
+        if (currentQuestion > 1) {
+            document.getElementById('question' + currentQuestion).style.display = 'none';
+            currentQuestion--;
+            document.getElementById('question' + currentQuestion).style.display = 'block';
+            document.getElementById('progressBar').value = currentQuestion; // Update progress bar
+            document.getElementById('questionNumberDisplay').textContent = 'Question ' + currentQuestion + ' of ' + totalQuestions;
+        }
+        updateNavigationButtons();
+    });
+    
+    document.getElementById('nextBtn').addEventListener('click', function() {
+        if (currentQuestion < totalQuestions) {
+            document.getElementById('question' + currentQuestion).style.display = 'none';
+            currentQuestion++;
+            document.getElementById('question' + currentQuestion).style.display = 'block';
+            document.getElementById('progressBar').value = currentQuestion; // Update progress bar
+            document.getElementById('questionNumberDisplay').textContent = 'Question ' + currentQuestion + ' of ' + totalQuestions;
+        }
+        updateNavigationButtons();
+    });
+    
+    // Hide all questions initially
+    for (var i = 2; i <= totalQuestions; i++) {
+        document.getElementById('question' + i).style.display = 'none';
+    }
+    
+    function updateNavigationButtons() {
+        document.getElementById('prevBtn').style.display = currentQuestion > 1 ? 'block' : 'none';
+        document.getElementById('nextBtn').style.display = currentQuestion < totalQuestions ? 'block' : 'none';
+    }
+    
+    // Call the function initially to set up the correct button visibility
+    updateNavigationButtons();
+
+    window.addEventListener('beforeunload', function (e) {
+    // Cancel the event
+    e.preventDefault(); 
+    // Chrome requires returnValue to be set
+    e.returnValue = '';
+});
+
+</script>
+
+
+
+
+{%endblock%}

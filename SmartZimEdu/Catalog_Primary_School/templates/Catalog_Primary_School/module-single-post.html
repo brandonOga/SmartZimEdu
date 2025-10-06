@@ -1,0 +1,234 @@
+{% extends "myPlatform/base-2.html"%}
+
+{%block title%}
+
+{% with request.GET.module as active_module %}
+{% for module in modules%}
+    {% if module.module_name == active_module %}
+        {{module.module_name}} - {{course.course_name}} - {{subject.subject_name}} - Catalog - Primary School | SmartZimEdu
+    {% endif %}
+{% endfor %}
+{% endwith %}
+
+{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+{% load dict_filters %}
+
+
+
+<section class="moduleContentWrapper">
+    <div class = "module-column">
+        <div class="moduleSidebar">
+            
+            <div class ="courseInfo">
+                <div class="subjectInfoGrp">
+                    <img src="{{course.featured_image.url}}" class="courseImage">
+                </div>
+                <div class="subjectInfoGrp">
+                    <h6>{{course.course_name}}</h6>
+                    <p>{{module_count}} modules</p>
+                </div>
+            </div>
+
+            <div class = "moduleTabs">
+                {% for module in modules %}
+                <button class = "moduletablinks {% if forloop.first %}active{% endif %}" onclick = "openModule(event, '{{module.module_name }}')">Module {{ module.order}}: {{ module.module_name }}</button> 
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+    {% for module in modules%}
+            
+    <div id="{{module.module_name}}" class="tabcontent {% if forloop.first %}active{% endif %}">
+
+        <div class = "module-column">
+            <div class = "moduleTabcontent" id = "moduleTabcontent">
+
+                                     
+                <div class="breadcrumb">
+                    <div class="breadcrumb-group">
+                        <a href="{% url 'index' %}" class="breadcrumb-inactive">Home</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href="{% url 'Catalog_Primary_School:catalog-primary-school' %}" class = "breadcrumb-inactive">Catalog - Primary school</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href = "{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}" class="breadcrumb-inactive">{{subject.subject_name}}</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <a href = "{% url 'Catalog_Primary_School:course-single-post' subject_slug=subject.slug course_slug=course.slug %}" class="breadcrumb-inactive">{{course.course_name}}</a>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-inactive"><i class="fa-solid fa-angle-right"></i></p>
+                    </div>
+                    <div class="breadcrumb-group">
+                        <p class="breadcrumb-active">{{module.module_name}}</p>
+                    </div>
+                </div>
+        
+                <div class="moduleMainBanner">
+                    <h2 id = "moduleMainBanner">Module {{module.order}}: {{module.module_name}}</h2>
+                    <p id = "moduleMainBanner">{{module.module_description}}</p>
+                </div> 
+        
+                <div class = "moduleMainTopicContent">
+                    
+                    {% for topic in module.module_topics %}
+                    <div class = "topicCard">
+                        <div class = "topicName">
+                            <h5><a class="module-subtopics" href="{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug %}">{{topic.topic_name}}</a></h5>
+                        </div>
+                        <div class = "topicContent">
+                            <div class = "lessonsContainer">
+                                <div class = "subGroup">
+                                    <p class = "subGroupTitle">Learn</p>
+                                </div>
+                                <div class = "subGroup">
+                                    {% for lesson in topic.module_topic_lessons %}
+                                    <div class = "lessonCard">
+                                        <span class="material-symbols-rounded">{{lesson.lesson_icon}}</span>
+                                        <p class = "lessonCardTitle"><a href = "{% url 'Catalog_Primary_School:lesson-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug  topic_slug=topic.slug lesson_slug=lesson.slug%}?lesson={{ lesson.lesson_title }}">{{ lesson.lesson_title}}</a></p>
+                                    </div>
+                                    {% endfor %} 
+                                </div>
+                            </div>
+                            <div class = "practiceQuestions">
+                                <div class = "subGroup">
+                                    <p class = "subGroupTitle">Practice Exercise</p>
+                                </div>
+                                <div class = "subGroup">
+                                    {% for lesson in topic.module_topic_lessons %}
+                                    {% for exercise in lesson.exercises %}
+                                    <div class = "practiceQuestionCard">
+                                        <div class="column1">
+                                            <div class="columnGroup">
+                                                <p class="title">{{ exercise.exercise_name }}</p>
+                                                <p class="description">{{ exercise.description }}</p>
+                                            </div>
+                                            <div class="columnGroup">
+                                                <a href=" {% url 'Catalog_Primary_School:exercise-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug lesson_slug=lesson.slug exercise_slug=exercise.slug %} " class="questionButton">Practice</a>
+                                            </div>
+                                        </div>
+                                        <div class="column2">
+                                            {% if exercise.is_completed %}
+                                                <p class = "exercise-success">Completed</p>
+                                            {% else %}
+                                                <span class="label label-default">Not Started</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    {% endfor %} 
+                                    {%endfor%}                           
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- Display the quizCard for the topic -->
+                    {% for quiz in topic.topic_quiz %}
+                    <div class = "quizCard">
+                        <div class = "column1">
+                                <div class= "columnGroup">
+                                    <h5 class = "title"> {{ quiz.topic_quiz_name }} quiz</h5>
+                                    <p class = "description">{{ quiz.description }}</p>
+                                </div>
+                                <div class= "columnGroup">
+                                    <a href="{% url 'Catalog_Primary_School:quiz-questions' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug topic_slug=topic.slug  quiz_slug=quiz.slug %}" class="questionButton">Start Quiz</a>
+                                </div>
+                        </div>
+                        <div class = "column2">
+                            <img class = "column2-image" src ="{% static "Images/quiz bubble.png" %}" alt="Quiz Icon">
+                        </div>
+                    </div>
+                    {%endfor%}
+                    {% endfor %}   
+                    
+                    {%for test in module.module_test%}
+                    <div class = "testCard">
+                        <div class = "column1">
+                            <div class= "columnGroup">
+                                <h5 class = "title">Test 1</h5>
+                                <p class = "description">Test Your Knowledge: Take the Quiz and Master the Lessons!</p>
+                            </div>
+                            <div class= "columnGroup">
+                                <a href = "{% url 'Catalog_Primary_School:test-single-post' subject_slug=subject.slug course_slug=course.slug module_slug=module.slug test_slug=test.slug  %}" class = "questionButton">Take module test</a>
+                            </div>
+                        </div>
+                        <div class = "column2">
+                            <img class = "column2-image" src ="{% static "Images/test-image.png" %}" alt="Quiz Icon">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+    
+            </div>
+        </div>            
+    </div>    
+    
+    {%endfor%}
+    
+    
+    <script>
+        function openModule(evt, moduleName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("moduletablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(moduleName).style.display = "block";
+            evt.currentTarget.className += " active";
+    
+            // Set document title to current module name
+            document.title = moduleName + " - {{grade_level.grade_name}} - {{subject.subjectName}} - Catalog - Primary School| SmartZimEdu";
+        }
+    
+        // Get module name from URL
+        var urlParams = new URLSearchParams(window.location.search);
+        var moduleName = urlParams.get('module');
+    
+        // Remove "active" class from all tabs
+        var tablinks = document.getElementsByClassName("moduletablinks");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+    
+        // If module name is found in URL, use it to activate the correct tab
+        if (moduleName) {
+            document.getElementById(moduleName).style.display = "block";
+            var active_tab = document.querySelector(`.moduletablinks[onclick="openModule(event, '${moduleName}')"]`);
+            if (active_tab) {
+                active_tab.className += " active";
+            }
+        } else {
+            // If no module name is found in URL, activate the first tab
+            document.getElementById("{{ modules.0.module_name }}").style.display = "block";
+            document.getElementsByClassName("moduletablinks")[0].className += " active";
+        }
+    </script>
+    
+    
+    
+</section>
+
+
+
+{%endblock%}

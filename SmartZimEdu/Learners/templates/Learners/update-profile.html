@@ -1,0 +1,57 @@
+{% extends "Learners/base.html"%}
+
+{%block title%}Login | SmartZimEdu{%endblock%}
+
+{%block content%}
+
+{% load static %}
+
+ 
+
+ <section class="profile-section">
+    <form method="post" class="register-form" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="image-container">
+            {% if user.user_profile_image %}
+            <img src="{{ user.user_profile_image.url }}" class="user-profile-image">
+            <input type="file" id="{{ form.user_profile_image.id_for_label }}" name="{{ form.user_profile_image.html_name }}" style="display: none;">
+            <label for="{{ form.user_profile_image.id_for_label }}" class="choose-button">Choose Image</label>
+            {% else %}
+            <img src="{% static "Images/user-circle-svgrepo-com (1).svg" %}" class="user-profile-image">
+            <input type="file" id="{{ form.user_profile_image.id_for_label }}" name="{{ form.user_profile_image.html_name }}" style="display: none;">
+            <label for="{{ form.user_profile_image.id_for_label }}" class="choose-button">Choose Image</label>
+            {% endif %}
+        </div>
+        <div class="profile-group">
+            <div class ="profile-field">
+                {{ form.first_name.label_tag }} {{ form.first_name }}
+            </div>
+            <div class ="profile-field">
+                {{ form.last_name.label_tag }} {{ form.last_name }}
+            </div>
+        </div>
+        <div class="profile-group">
+            <div class ="profile-field">
+                {{ form.email.label_tag }} {{ form.email }}
+            </div>
+            <div class ="profile-field">
+                {{ form.phone_number.label_tag }} {{ form.phone_number }}
+            </div>
+        </div>
+        <div class="profile-group">
+            <div class ="profile-field">
+                {{ form.grade_level.label_tag }} {{ form.grade_level }}
+            </div>
+        </div>
+        <div class="profile-group">
+            <div class ="profile-field">
+                {{ form.biography.label_tag }} {{ form.biography }}
+            </div>
+        </div>
+        <button type="submit">Update</button>
+    </form>
+         
+</section>
+
+{%endblock%}

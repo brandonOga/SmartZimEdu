@@ -1,0 +1,322 @@
+{% extends "myPlatform/base.html"%}
+
+
+{%block content%}
+
+{% load static %}
+<section>
+    <!--Hero section-->
+    {% if user.is_authenticated %}
+    <div class = "logged-in-hero-section">
+        <div class="section-content">
+            <div class="left">
+                <div class = "inner-1">
+                    <img class="img-circular" src="{% static "Images/boy1.jpg"%}">
+                </div>
+                <div class = "inner-2">
+                    <img class="img-circular" src="{% static "Images/girl1.jpg"%}">
+                </div>
+                <div class = "inner-3">
+                    <img  class="img-circular" src="{% static "Images/boy2.jpg"%}">
+                </div>       
+            </div>
+            <div class = "center">
+                <h1 class = "section-heading">Power-Up Your Studies with our Supplementary Courses</h1>
+                <p class = "section-description">Enhance your classroom experience with our free courses. Study anytime, anywhere, and make learning enjoyable!</p>
+                <a href="#popular-subjects" class="primary-button-2">Get started - It's free<i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class = "right">
+                <div class = "inner-1">
+                    <img class="img-circular-right" src="{% static "Images/girl2.jpg"%}">
+                </div>
+                <div class = "inner-2">
+                    <img class="img-circular-right" src="{% static "Images/boy3.jpg"%}">
+                </div>
+                <div class = "inner-3">
+                    <img  class="img-circular-right" src="{% static "Images/girl3.jpg"%}">
+                </div>
+            </div>
+        </div>
+    <div>
+    {% else %}   
+    <div class="home-hero-section">
+        <div class="section-image">
+            <img class="hero-section-image" src="{% static "Images/Studying-cuate.svg" %}">
+        </div>
+        <div class="register-section">
+            <form method = "post" action = "{% url 'student-sign-up' %}" class="register-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <h6>Join the hundreds who are using SmartZimEdu to supplement their classroom learning for free</h6>
+                </div>
+                <div class="form-group">
+                    {{ form.email.label_tag }} {{ form.email }}
+                </div>
+                <div class="form-group">
+                    {{ form.password1.label_tag }} {{ form.password1 }}
+                    <span class="error">{{ form.password1.errors }}</span>
+                </div>
+                <div class="form-group">
+                    {{ form.password2.label_tag }} {{ form.password2 }}
+                    <span class="error">{{ form.password2.errors }}</span>
+                </div>
+                {% for message in messages %}
+                    <div{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</div>
+                {% endfor %}
+                <div class="form-group">
+                    <div class="inner-grp">
+                        <button type="submit">Sign up<i class="fa-solid fa-arrow-right"></i></button>
+                        <span class="agreement">By signing up for SmartZimEdu, you agree to SmartZimEdu's <a href="{% url 'terms-of-use' %}">Terms of use</a> & <a href="{% url 'privacy-policy' %}">Privacy policy</a></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <span class="login-or-signup">
+                        Already have an account?&nbsp;<a href="{% url 'student-login' %}">Login</a>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<section>
+     <!--Why learn with us section-->
+     <div class="why-learn-with-us">
+        <div class="title1">
+            <h2>Why learn with us</h2>
+        </div>
+        <div class="options">
+            <!--card #1-->
+            <div class="optionz">
+                <div class="card-grp">
+                    <div class="img-bg">
+                        <img src="{% static "Images/Online test-bro.svg" %}" class="option-image">
+                    </div>
+                </div>
+                <div class="card-grp">
+                    <span class = "option-title"><h5>Personalised learning</h5></span>
+                </div>
+                <div class="card-grp">
+                    <span class="option-description"><p>Offers personalized learning paths, allowing students to learn at their own pace, revisit topics they find challenging, and explore additional resources based on their interests and strengths.</p></span>
+                </div>
+            </div>
+            <!--card #2-->
+            <div class="optionz">
+                <div class="card-grp">
+                    <div class="img-bg">
+                        <img src="{% static "Images/Video tutorial-bro 2.svg" %}" class="option-image">
+                    </div>
+                </div>
+                <div class="card-grp">
+                    <span class = "option-title"><h5>Engaging and Interactive Content</h5></span>
+                </div>
+                <div class="card-grp">
+                    <span class="option-description"><p>Incorporates multimedia elements, such as videos, animations, quizzes, and gamified activities, making the learning experience more engaging and enjoyable for students.</p></span>
+                </div>
+            </div>
+            <!--card #3-->
+            <div class="optionz">
+                <div class="card-grp">
+                    <div class="img-bg">
+                        <img src="{% static "Images/Education-rafiki 2.svg" %}" class="option-image">
+                    </div>
+                </div>
+                <div class="card-grp">
+                    <span class = "option-title"><h5>Supplemental Learning Resources</h5></span>
+                </div>
+                <div class="card-grp">
+                    <span class="option-description"><p>Students can reinforce their understanding of concepts, access supplementary materials, and engage in self-paced learning beyond the confines of the traditional classroom.</p></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section>
+    <!--Popular subjects section-->
+
+    <div class="popular-subjects" id="popular-subjects">
+       <div class="title1">
+        <p>Start learning</p>
+           <h2>Popular subjects</h2>
+       </d>
+       <div class="tabs-section">
+
+        <ul class="tabs">
+            <li data-tab-target="#primary-school" class="active tab">Primary school</li>
+            <li data-tab-target="#secondary-school" class="tab">High school</li>
+        </ul>
+          
+        <div class="tab-content">
+            <div id="primary-school" data-tab-content class="active">
+                <div class="cards-section">
+                
+                    {% for subject in popular_subjects %}
+                    <!--Popular subject card-->
+                    <div class="subject-card">
+                        <div class="sub-card-grp">
+                            <label class="card-title">
+                                <span class="material-symbols-outlined">
+                                    {{subject.subject_icon}}
+                                    </span>
+                                <h6 class = "card-title">{{subject.subject_name}}</h6>
+                            </label>
+                        </div>
+                        <div class="sub-card-grp">
+                            <img class="card-featured-image" src="{{subject.subject_thumbnail.url}}">
+                        </div>
+                        <div class="sub-card-grp"> 
+                            <span class="short-description">{{subject.short_description}}</span>
+                        </div>
+                        <div class="sub-card-grp">
+                            <a href="{% url 'Catalog_Primary_School:subject-single-post' slug=subject.slug %}" class="secondary-button"><span class ="txtlable">Start learning</span><i class="fa-solid fa-arrow-right"></i></a> 
+                        </div>  
+                    </div>
+                    {% endfor %}
+                                                                
+                </div>
+                <div class="popular-subjects-cta">
+                    <a onclick="window.location.href = '{% url 'Catalog_Primary_School:catalog-primary-school' %}';" class = "primary-button"><span class ="txtlable">Explore full catalog</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div id="secondary-school" data-tab-content>
+                <div class="cards-section">
+                
+                    {% for subject in popular_high_subjects %}
+                    <!--Popular subject card-->
+                    <div class="subject-card">
+                        <div class="sub-card-grp">
+                            <label class="card-title">
+                                <span class="material-symbols-outlined">
+                                    {{subject.subjectIcon}}
+                                    </span>
+                                <h6 class = "card-title">{{subject.subjectName}}</h6>
+                            </label>
+                        </div>
+                        <div class="sub-card-grp">
+                            <img class="card-featured-image" src="{{subject.subjectThumbnail.url}}">
+                        </div>
+                        <div class="sub-card-grp"> 
+                            <span class="short-description">{{subject.shortDescription}}</span>
+                        </div>
+                        <div class="sub-card-grp">
+                            <a href="{% url 'Catalog_High_School:subject-single-post' slug=subject.slug %}" class="secondary-button"><span class ="txtlable">Start learning</span><i class="fa-solid fa-arrow-right"></i></a> 
+                        </div>  
+                    </div>
+                    {% endfor %}
+                                        
+
+                </div>
+                <div class="popular-subjects-cta">
+                    <a onclick="window.location.href = '{% url 'Catalog_High_School:catalog-high-school' %}';" class = "primary-button"><span class ="txtlable">Explore full catalog</span><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>  
+          
+        
+       </div>
+       
+   </div>
+</section>
+
+
+<section>
+<!--Student testimonials section-->
+
+<div class="student-testimonials">
+   <div class="title1">
+       <h2>What our students are saying</h2>
+   </div>
+    <div class="testimonial-section">
+        <div class="testimonial-image">
+            <img src="{% static "Images/Online Review-cuate.svg" %}" id ="testimonial-image">         
+        </div>
+        <div class="testimonial-cards">
+            <!--Student testimonial-->
+            {% for testimonial in testimonialz%}
+            <div class="testimonial">
+                <div class="student-tesimonial">
+                    <div class="testimonial-content">
+                        <div class="testimonial-group">
+                            <p class="review">{{testimonial.testimonial}}</p>
+                        </div>
+                        <div class="testimonial-group-2">
+                            <div class="person-image-container">
+                                <img class = "person-image" src ="{{testimonial.featuredImage.url}}">
+                            </div>
+                            <div class="testimonial-inner-content">
+                                <p class="full-name">{{testimonial.fullName}}</p>
+                                <p class="date">{{testimonial.date}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+            {%endfor%}        
+                      
+        </div>
+        
+       
+   </div>
+    </div>
+</section>
+
+<section>
+    <!--Donate CTA-->
+
+    <div class="donate-cta">
+        <div class="cta-content-left">
+        
+            <div class="cta-grp">
+                <h2>Together, we can make quality education accessible for all.</h2>
+            </div>
+            <div class="cta-grp">
+                <p>Donate to SmartZimEdu and support our mission today!</p>
+            </div>
+
+            <div class="cta-grp">
+                <a href="{% url 'donate' %}" class = "primary-button"><span class ="txtlable">Donate</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+                           
+        </div>
+        <div class="donate-cta-image">
+            <img src="{% static "Images/Teaching-cuate (1).svg" %}" id="donate-cta-image">
+        </div>
+                  
+       
+   </div>
+</section>
+
+   <section>
+    <!--Sign up CTA-->
+
+    <div class="sign-up-cta">
+        <div class="sign-up-cta-image">
+            <img src="{% static "Images/Online learning-amico.svg" %}" id="sign-up-cta-image">
+        </div>
+        <div class="cta-content">
+            <div class="cta-grp">
+                <h2>Start for free</h2>
+            </div>
+            <div class="cta-grp">
+                <p>If you’ve made it this far, you must be at least a little curious. Sign up and take the first step toward your goals.</p>
+            </div>
+
+            <div class="cta-grp">
+                <a href="{% url 'student-sign-up' %}" class = "primary-button"><span class ="txtlable">Sign up</span><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+   </div>
+
+   
+
+
+
+</section>
+
+
+
+{%endblock%}
