@@ -4,9 +4,9 @@ charset-normalizer==3.3.2
 Django==5.0.2
 django-template-tags==1.1.3
 idna==3.7
-numpy==1.26.4
-pandas==2.2.2
-pillow==10.2.0
+numpy
+pandas
+pillow
 python-dateutil==2.9.0.post0
 pytz==2024.1
 requests==2.31.0
